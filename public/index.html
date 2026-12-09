@@ -2,42 +2,62 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="%PUBLIC_URL%/icon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="%PUBLIC_URL%/icon-192.png" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta
-      name="description"
-      content="LucrumWeb is a digital marketing agency that specializes in web design, commercials, and social media marketing."
-    />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
+    <meta name="theme-color" content="#102833" />
+    <meta name="description" content="LucrumWeb is a California advertising and marketing firm. We build websites, produce video, and ship browser tools, including Pokémon Deal Finder." />
+    <link rel="canonical" href="https://lucrumweb.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="LucrumWeb" />
+    <meta property="og:title" content="LucrumWeb | Advertising, marketing, and browser tools" />
+    <meta property="og:description" content="Websites, video, and browser tools from a small California firm, including Pokémon Deal Finder." />
+    <meta property="og:url" content="https://lucrumweb.com/" />
+    <meta property="og:image" content="https://lucrumweb.com/og.jpg" />
+    <meta property="og:image:alt" content="A bright marble hall of robed figures walking toward a glowing arch of circuitry and light." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="LucrumWeb | Advertising, marketing, and browser tools" />
+    <meta name="twitter:description" content="Websites, video, and browser tools from a small California firm, including Pokémon Deal Finder." />
+    <meta name="twitter:image" content="https://lucrumweb.com/og.jpg" />
+    <style>:root { --hall: url("%PUBLIC_URL%/ethereal_0_sm.webp"); }</style>
+    <link rel="preload" as="image" href="%PUBLIC_URL%/ethereal_0.webp" media="(min-width: 769px)" />
+    <link rel="preload" as="image" href="%PUBLIC_URL%/ethereal_0_sm.webp" media="(max-width: 768px)" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
-
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>LucrumWeb</title>
+    <title>LucrumWeb | Advertising, marketing, and browser tools</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "LucrumWeb",
+        "url": "https://lucrumweb.com",
+        "logo": "https://lucrumweb.com/icon-512.png",
+        "email": "drew@lucrumweb.com",
+        "telephone": "+1-909-358-5018",
+        "description": "Advertising and marketing firm offering web development, video, and browser tools.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Beaumont",
+          "addressRegion": "CA",
+          "addressCountry": "US"
+        },
+        "employee": {
+          "@type": "Person",
+          "name": "Drew Foster",
+          "email": "drew@lucrumweb.com",
+          "telephone": "+1-909-358-5018"
+        },
+        "sameAs": [
+          "https://www.facebook.com/profile.php?id=61558051480602",
+          "https://www.instagram.com/lucrumweb/",
+          "https://twitter.com/LucrumWeb"
+        ]
+      }
+    </script>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
-
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
-
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
   </body>
 </html>

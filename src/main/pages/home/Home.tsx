@@ -1,21 +1,24 @@
-import React from 'react';
 import Hero from '../../components/hero/Hero';
 import Services from '../../components/sections/Services';
+import Products from '../../components/sections/Products';
 import About from '../../components/sections/About';
-import './Home.css';
-
+import { usePageMeta } from '../../usePageMeta';
 
 const Home = () => {
-    return (
-        <>
-            <img className='Background-image' src='ethereal_0.webp' alt='google logo' />
-            <header className="App-content">
-                <Hero />
-            </header>
-            <Services />
-            <About />
-        </>
-    );
-}
+  usePageMeta(
+    'LucrumWeb | Advertising, marketing, and browser tools',
+    'LucrumWeb is a California advertising and marketing firm. We build websites, produce video, and ship browser tools, including Pokémon Deal Finder.',
+    '/',
+  );
+
+  return (
+    <>
+      <Hero />
+      <Services />
+      <Products />
+      <About />
+    </>
+  );
+};
 
 export default Home;

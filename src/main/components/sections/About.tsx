@@ -1,39 +1,29 @@
-import React from 'react';
-import { Col, Row, Card } from 'antd';
-import './Sections.css'
 import { Link } from 'react-router-dom';
 
-const About = () => {
-    const isMobile = window.innerWidth < 520;
-
-    const title = 'We are an Advertising & Marketing firm that specializes in growing your business online and offline.';
-
-    const description = 'We take care of all your advertising and marketing needs so you can focus on providing the best products and services to your customers.';
-
-    return (
-        <div className='about-root-container'>
-            <div className='about-container'>
-                <Row gutter={15}>
-                    <Col span={isMobile ? 24 : 12}>
-                    <Card
-                        className='about-us-card'
-                    >
-                        <Card.Meta
-                        title={<div className='custom-card-title about-us-card-title'>{title}</div>}
-                        />
-                        <div className='custom-card-description'>{description}</div>
-                        <Link to={'/about'} className='custom-card-footer'>Learn More</Link>
-                    </Card>
-                    </Col>
-                    <Col span={isMobile ? 24 : 12}>
-                        <div className='about-image-container'>
-                            <img className='about-image' src='digital_marketing.webp' alt='lucrumweb digital advertising and marketing' />
-                        </div>
-                    </Col>
-                </Row>
-            </div>
-        </div>
-    );
-}
+const About = () => (
+  <section className="section" id="about" aria-labelledby="about-heading">
+    <div className="wrap about-grid">
+      <div className="about-copy">
+        <p className="eyebrow">About</p>
+        <h2 id="about-heading">A small firm, with the work in house.</h2>
+        <p className="lede">
+          LucrumWeb is an advertising and marketing firm. We take the site, the video, and the promotion around them, so you can stay with your customers. We also ship our own tools, starting with Pokémon Deal Finder.
+        </p>
+        <p>
+          <Link className="text-link" to="/about">More about the firm</Link>
+        </p>
+      </div>
+      <figure className="about-photo">
+        <img
+          src="/digital_marketing.webp"
+          alt="Two colleagues reviewing a laptop together in an office."
+          width={1400}
+          height={635}
+          loading="lazy"
+        />
+      </figure>
+    </div>
+  </section>
+);
 
 export default About;

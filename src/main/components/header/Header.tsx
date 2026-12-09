@@ -1,92 +1,93 @@
-import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { MenuOutlined } from '@ant-design/icons';
-import { Menu } from 'antd';
-import type { MenuProps } from 'antd';
-import './Header.css';
+import { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 
-type MenuItem = Required<MenuProps>['items'][number];
-
-function getItem(
-    label: React.ReactNode,
-    key: React.Key,
-    type?: 'group',
-): MenuItem {
-    return {
-        key,
-        label,
-        type,
-    } as MenuItem;
-}
-
-const items: MenuItem[] = [
-    getItem('Home', '/'),
-    getItem('About', '/about'),
-    getItem('Services', '/getstarted#services'),
-    getItem('Contact', '/contact'),
+const links = [
+  { to: '/', label: 'Home', end: true },
+  { to: '/#services', label: 'Services' },
+  { to: '/#products', label: 'Products' },
+  { to: '/getstarted', label: 'Packages' },
+  { to: '/about', label: 'About' },
 ];
 
+function useScrolled(threshold = 12) {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > threshold);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [threshold]);
+  return scrolled;
+}
+
 const Header = () => {
-    const [toggle, setToggle] = useState(false);
-    const navigate = useNavigate();
+  const { pathname, hash } = useLocation();
+  const scrolled = useScrolled();
+  const [open, setOpen] = useState(false);
+  const cinematic = pathname === '/' || pathname === '/pokemon-deal-finder';
+  const overlay = cinematic && !scrolled && !open;
 
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname, hash]);
 
-    const onClick = () => {
-        setToggle(!toggle);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false);
     };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
 
-    const handleMobileNav = (e: any) => {
-        setToggle(false);
-        navigate(e.key);
-    };
+  const active = (label: string) => {
+    if (label === 'Home') return pathname === '/' && hash === '';
+    if (label === 'Services') return hash === '#services';
+    if (label === 'Products') return hash === '#products' || pathname === '/pokemon-deal-finder';
+    if (label === 'Packages') return pathname === '/getstarted';
+    if (label === 'About') return pathname === '/about';
+    return false;
+  };
 
-    return (
-        <div className='Header-container'>
-            <div className='header-container-left'>
-                <img src='../LW-icon.webp' className='App-logo' alt='logo' />
-                <Link to={'/'} className='Header-title'>
-                    Advertising & Marketing Agency
-                </Link>
-            </div>
-            <div className='header-container-right'>
-                <Link to={'/'} className='header-menu-item'>
-                    Home
-                </Link>
-                <Link to={'/about'} className='header-menu-item'>
-                    About
-                </Link>
-                <a href={'/getstarted#services'} className='header-menu-item'>
-                    Services
-                </a>
-                <Link to={'/contact'} className='header-menu-item'>
-                    Contact
-                </Link>
-            </div>
-            <div
-                className='header-container-mobile'
-                onClick={() => {
-                    onClick();
-                }}
+  return (
+    <header className={overlay ? 'site-header is-overlay' : 'site-header is-solid'}>
+      <div className="header-inner">
+        <Link to="/" className="brand">
+          <img src="/LW-icon.webp" alt="" width={46} height={46} />
+          <span className="brand-name">LucrumWeb</span>
+        </Link>
+        <nav className="nav-desktop" aria-label="Primary">
+          {links.map((link) => (
+            <NavLink
+              key={link.label}
+              to={link.to}
+              end={link.end}
+              className={active(link.label) ? 'nav-link is-active' : 'nav-link'}
             >
-                <div className='header-container-menu-icon'>
-                    <MenuOutlined />
-                </div>
-            </div>
-            <div className={`header-container-mobile-menu ${toggle ? 'slide-in' : ''}`}>
-                <Menu
-                    mode='inline'
-                    inlineCollapsed={false}
-                    style={{
-                        borderRadius: '5%',
-                        opacity: '0.9',
-                    }}
-                    items={items}
-                    hidden={!toggle}
-                    onClick={handleMobileNav}
-                />
-            </div>
-        </div>
-    );
+              {link.label}
+            </NavLink>
+          ))}
+          <Link to="/contact" className="btn btn-deep header-cta">Contact</Link>
+        </nav>
+        <button
+          type="button"
+          className="nav-toggle"
+          aria-expanded={open}
+          aria-controls="site-menu"
+          onClick={() => setOpen((value) => !value)}
+        >
+          <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
+          <span className="nav-toggle-bars" aria-hidden="true" />
+        </button>
+      </div>
+      <nav id="site-menu" className={open ? 'nav-mobile is-open' : 'nav-mobile'} aria-label="Mobile" hidden={!open}>
+        {links.map((link) => (
+          <Link key={link.label} to={link.to}>{link.label}</Link>
+        ))}
+        <Link to="/contact">Contact</Link>
+      </nav>
+    </header>
+  );
 };
 
 export default Header;

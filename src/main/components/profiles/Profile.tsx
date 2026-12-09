@@ -1,87 +1,50 @@
-import React from 'react';
-import { Avatar, Divider } from 'antd';
-import './Profile.css';
-import { useParams } from 'react-router-dom';
-import { QRCode } from "antd";
-import { InstagramOutlined, MailOutlined, PhoneOutlined } from '@ant-design/icons';
-
-type profileProps = {
-    id: string;
-    name: string;
-    title: string;
-    subTitle: string;
-    avatar: string;
-    email: string;
-    phone: string;
-    location: string;
-}
+import { Link, useParams } from 'react-router-dom';
+import { SITE } from '../../data';
+import { usePageMeta } from '../../usePageMeta';
 
 const Profile = () => {
+  const { id } = useParams();
+  const isDrew = (id || '').toLowerCase() === 'drew';
 
-    // get id from url
-    const { id } = useParams();
+  usePageMeta(
+    isDrew ? 'Drew Foster | LucrumWeb' : 'Profile | LucrumWeb',
+    isDrew
+      ? 'Drew Foster, marketing and web development at LucrumWeb. Email drew@lucrumweb.com or call +1 909-358-5018.'
+      : 'This LucrumWeb profile is not available.',
+    isDrew ? '/profile/drew' : '/profile',
+  );
 
-    const profiles: profileProps[] = [
-        {
-            id: 'mario',
-            name: 'Mario Renteria',
-            title: 'Marketing Manager, Video Producer',
-            subTitle: 'Welcome to my digital business card. Feel free to reach out to me below.',
-            avatar: '/headshots/mario.jpeg',
-            email: 'regal@lucrumweb.com',
-            phone: '951-236-1315',
-            location: 'Beaumont, CA'
-        },
-        {
-            id: 'drew',
-            name: 'Drew Foster',
-            title: 'Marketing Manager, Web Developer',
-            subTitle: 'Welcome to my digital business card. Tap below to connect with me.',
-            avatar: '/headshots/drew.jpg',
-            email: 'drew@lucrumweb.com',
-            phone: '909-358-5018',
-            location: 'Beaumont, CA'
-        }
-    ];
-
-    const profile = id ? profiles.find(profile => (profile.name.toLowerCase()).includes(id)) : profiles[0];
-
-
+  if (!isDrew) {
     return (
-        <div className='profile-root-container'>
-            <div className='profile-container'>
-                <div className='profile-info-container'>
-                    <div className='profile-banner' />
-                    <Avatar className='profile-avatar'
-                    size={{ xs: 150, sm: 150, md: 150, lg: 160, xl: 160, xxl: 160 }}
-                    src={profile?.avatar} />
-                    <div className='profile-title'>{profile?.name}</div>
-                    <div className='profile-subtitle'>{profile?.title}</div>
-                    <div className='profile-subtitle profile-location'>{profile?.location}</div>
-                    <p className='profile-info'>Welcome to my digital business card.<br /> Tap below to connect with me.</p>
-                    
-                    <div className='profile-contact-container'>
-                        <a href={`mailto:${profile?.email}`} className='profile-contact profile-email'>
-                            <MailOutlined className='profile-contact-icon' />
-                        </a>
-                        <a href='tel:+1951-236-1315' className='profile-contact profile-phone'>
-                            <PhoneOutlined className='profile-contact-icon' />
-                        </a>
-                        <a href='https://www.instagram.com/lucrumweb/' target="_blank" rel="noopener noreferrer" 
-                        className='profile-contact profile-ig'>
-                            <InstagramOutlined className='profile-contact-icon' />
-                        </a>
-                    </div>
-                    <div className='profile-share-container'>
-                        <Divider> 
-                            <h3>Share my profile</h3>
-                        </Divider>
-                    </div>
-                    <QRCode className='profile-qr-code' value={`https://lucrumweb.com/profile/${profile?.name.toLowerCase()}`} />
-                </div>
-            </div>
+      <div className="page">
+        <div className="wrap prose">
+          <h1>This profile is not available.</h1>
+          <p><Link to="/profile/drew">Drew Foster’s card</Link></p>
         </div>
+      </div>
     );
-}
+  }
+
+  return (
+    <div className="page">
+      <div className="wrap">
+        <article className="profile-card">
+          <img className="avatar" src="/headshots/drew.jpg" alt="Drew Foster" width={800} height={800} />
+          <h1>{SITE.person}</h1>
+          <p>{SITE.title}</p>
+          <p>{SITE.location}</p>
+          <p>Tap below to connect.</p>
+          <div className="profile-links">
+            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            <a href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a>
+            <a href="https://www.instagram.com/lucrumweb/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          </div>
+          <p>Share this card</p>
+          <img className="qr" src="/drew-qr.svg" alt="QR code for https://lucrumweb.com/profile/drew" width={180} height={180} />
+        </article>
+      </div>
+    </div>
+  );
+};
 
 export default Profile;

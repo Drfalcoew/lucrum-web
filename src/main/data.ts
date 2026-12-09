@@ -1,0 +1,221 @@
+/**
+ * Editable site copy and product config.
+ *
+ * Store listings are not live yet. Paste a full URL into STORE_URLS to turn
+ * that button into a real store link. An empty string stays on "Coming soon".
+ *
+ * Car Deal Finder's name and summary are the working copy. Change them here.
+ */
+export const SITE = {
+  name: 'LucrumWeb',
+  url: 'https://lucrumweb.com',
+  email: 'drew@lucrumweb.com',
+  alertsEmail: 'alerts@lucrumweb.com',
+  phoneDisplay: '+1 909-358-5018',
+  phoneTel: '+19093585018',
+  person: 'Drew Foster',
+  title: 'Marketing Manager, Web Developer',
+  location: 'Beaumont, CA',
+  socials: [
+    { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61558051480602' },
+    { label: 'Instagram', href: 'https://www.instagram.com/lucrumweb/' },
+    { label: 'Twitter', href: 'https://twitter.com/LucrumWeb' },
+  ],
+} as const;
+
+export const STORE_URLS = {
+  pokemonDealFinder: {
+    chrome: '',
+    firefox: '',
+  },
+} as const;
+
+export interface CatalogCard {
+  id: string;
+  name: string;
+  summary: string;
+  status: 'ready' | 'soon';
+  href?: string;
+  kicker: string;
+}
+
+export const catalog: CatalogCard[] = [
+  {
+    id: 'pokemon-deal-finder',
+    name: 'Pokémon Deal Finder',
+    summary:
+      'On eBay Pokémon TCG listings, see estimated value, profit after fees and shipping, and a deal score.',
+    status: 'ready',
+    href: '/pokemon-deal-finder',
+    kicker: 'Chrome and Firefox',
+  },
+  {
+    id: 'car-deal-finder',
+    name: 'Car Deal Finder',
+    summary: 'Spots underpriced cars in listings so you can find deals faster.',
+    status: 'soon',
+    kicker: 'Coming soon',
+  },
+  {
+    id: 'lab',
+    name: 'More tools in the lab',
+    summary: 'Coming soon.',
+    status: 'soon',
+    kicker: 'In the lab',
+  },
+];
+
+export const services = [
+  {
+    title: 'Web Development',
+    description:
+      'Sites shaped around one job: explain what you offer, load quickly, and give a visitor a clear next step.',
+  },
+  {
+    title: 'AI Integration',
+    description:
+      'AI used where it removes busywork: drafts, sorting, and routine replies. Practical, and easy to turn off.',
+  },
+  {
+    title: 'Video Production & Marketing',
+    description:
+      'Video planned and cut for the feeds and pages where your customers already spend time.',
+  },
+  {
+    title: 'Enhanced Online Presence',
+    description:
+      'Search, social, and the site telling the same story, so people can find you and tell what you do.',
+  },
+  {
+    title: 'Exceptional Customer Support',
+    description:
+      'You talk to the people doing the work. Updates say what changed and what happens next.',
+  },
+  {
+    title: 'Budget-Friendly Solutions',
+    description:
+      'Smaller scopes and plain quotes, so a modest budget can still buy work that looks finished.',
+  },
+] as const;
+
+export interface PackageTier {
+  id: 'Premium' | 'Deluxe';
+  summary: string;
+  includes: string[];
+}
+
+export const packages: PackageTier[] = [
+  {
+    id: 'Premium',
+    summary: 'A first presence: the site, the video, social, and print.',
+    includes: [
+      'Website landing page',
+      'Full website with SEO',
+      'Video shorts, reels, and a longer commercial',
+      'Social media management',
+      'Flyers and posters',
+    ],
+  },
+  {
+    id: 'Deluxe',
+    summary: 'Premium, plus AI, payments, analytics, and a wider marketing scope.',
+    includes: [
+      'Everything in Premium',
+      'AI integration',
+      'Extended social media management',
+      'Stripe integration for payments',
+      'Advanced analytics',
+      'Custom marketing solutions',
+      'Local marketing solutions',
+    ],
+  },
+];
+
+export const comparison: { feature: string; premium: boolean; deluxe: boolean }[] = [
+  { feature: 'Website landing page', premium: true, deluxe: true },
+  { feature: 'Video shorts and reels', premium: true, deluxe: true },
+  { feature: 'Flyers and posters', premium: true, deluxe: true },
+  { feature: 'Social media management', premium: true, deluxe: true },
+  { feature: 'Full website with SEO', premium: true, deluxe: true },
+  { feature: 'Commercials and longer video', premium: true, deluxe: true },
+  { feature: 'AI integration', premium: false, deluxe: true },
+  { feature: 'Extended social media management', premium: false, deluxe: true },
+  { feature: 'Stripe integration for payments', premium: false, deluxe: true },
+  { feature: 'Advanced analytics', premium: false, deluxe: true },
+  { feature: 'Custom marketing solutions', premium: false, deluxe: true },
+  { feature: 'Local marketing solutions', premium: false, deluxe: true },
+];
+
+export interface Plan {
+  name: string;
+  price: string;
+  amount: string;
+  note: string;
+  features: string[];
+  featured?: boolean;
+}
+
+export const pokemonPlans: Plan[] = [
+  {
+    name: 'Free',
+    price: '$0',
+    amount: '0',
+    note: 'The listing panel.',
+    features: [
+      'Estimated value, profit, and deal score on a listing you open',
+      'Grade curve for that card',
+      '20 listing checks a day',
+    ],
+  },
+  {
+    name: 'Pro',
+    price: '$5/mo',
+    amount: '5',
+    note: 'Badges and grade tools.',
+    features: [
+      'Unlimited listing checks',
+      'Deal badges on search results and carousels',
+      'Graded comps for PSA, BGS, and CGC',
+      'Live grade override',
+    ],
+  },
+  {
+    name: 'Premium',
+    price: '$12/mo',
+    amount: '12',
+    note: 'Pro, plus alerts.',
+    featured: true,
+    features: [
+      'Everything in Pro',
+      '1–2 hand-picked steal alerts a day',
+      'Browser notification and email',
+      'Email comes from alerts@lucrumweb.com',
+    ],
+  },
+];
+
+export const pokemonFaqs = [
+  {
+    q: 'How are prices estimated?',
+    a: 'The extension compares a listing with market prices for that card, then adjusts for grade and condition: PSA, BGS, and CGC slabs, or a raw card in LP, MP, or HP. Profit subtracts the eBay fee and the shipping cost you set. The deal score uses those figures. It is an estimate to help you decide faster, not a promise of what the card will sell for.',
+  },
+  {
+    q: 'Which browsers are supported?',
+    a: 'Chrome and Firefox. The store listings are not public yet. The buttons on this page stay on “Coming soon” until those URLs are added.',
+  },
+  {
+    q: 'How do alerts work?',
+    a: 'Premium can send 1–2 hand-picked steal alerts a day, by browser notification and by email from alerts@lucrumweb.com. Alerts are sent only if you opt in. They stop when you turn alerts off or Premium ends.',
+  },
+  {
+    q: 'How do I cancel?',
+    a: 'Email drew@lucrumweb.com from the address on the plan and ask to cancel. Alert emails stop once alerts are off or the Premium plan ends. When the store listing is live, you can also cancel a store subscription from that store’s subscription page.',
+  },
+] as const;
+
+export const productImages = {
+  panel: { src: '/products/listing-panel.webp', width: 680, height: 974 },
+  badges: { src: '/products/search-badges.webp', width: 1520, height: 544 },
+  settings: { src: '/products/settings.webp', width: 840, height: 954 },
+  plans: { src: '/products/plans.webp', width: 840, height: 1640 },
+} as const;
