@@ -169,8 +169,8 @@ export const pokemonPlans: Plan[] = [
   },
   {
     name: 'Pro',
-    price: '$5/mo',
-    amount: '5',
+    price: '$6.99/mo',
+    amount: '6.99',
     note: 'Badges and grade tools.',
     features: [
       'Unlimited listing checks',
@@ -181,8 +181,8 @@ export const pokemonPlans: Plan[] = [
   },
   {
     name: 'Premium',
-    price: '$12/mo',
-    amount: '12',
+    price: '$12.99/mo',
+    amount: '12.99',
     note: 'Pro, plus alerts.',
     featured: true,
     features: [

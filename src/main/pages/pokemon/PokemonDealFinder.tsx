@@ -161,7 +161,7 @@ const PokemonDealFinder = () => {
           <figure className="glass-frame" style={{ marginTop: '1.4rem', background: '#102833', maxWidth: 460 }}>
             <img
               src={productImages.plans.src}
-              alt="Plans screen listing Free at $0, Pro at $5 per month, and Premium at $12 per month."
+              alt="Plans screen listing Free at $0, Pro at $6.99 per month, and Premium at $12.99 per month."
               width={productImages.plans.width}
               height={productImages.plans.height}
               loading="lazy"
