@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import { catalog, productImages } from '../../data';
 import StudioBall from '../StudioBall';
@@ -38,17 +39,27 @@ const Products = () => (
               {item.href && <span className="card-more">View the extension</span>}
             </>
           );
-          if (item.href) {
+          const card = item.href ? (
+            <Link to={item.href} className="product-card">
+              {inner}
+            </Link>
+          ) : (
+            <article className="product-card is-soon">
+              {inner}
+            </article>
+          );
+          if (item.id === 'pokemon-deal-finder') {
             return (
-              <Link key={item.id} to={item.href} className="product-card">
-                {inner}
-              </Link>
+              <div key={item.id} className="product-stack">
+                {card}
+                <Link className="product-privacy" to="/pokemon-deal-finder/privacy">
+                  Privacy policy
+                </Link>
+              </div>
             );
           }
           return (
-            <article key={item.id} className="product-card is-soon">
-              {inner}
-            </article>
+            <Fragment key={item.id}>{card}</Fragment>
           );
         })}
       </div>

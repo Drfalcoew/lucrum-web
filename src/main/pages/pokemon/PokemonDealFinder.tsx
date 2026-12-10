@@ -184,7 +184,7 @@ const PokemonDealFinder = () => {
           ))}
           <p>
             Alert email is sent from <a href={`mailto:${SITE.alertsEmail}`}>{SITE.alertsEmail}</a> only if you opt in.
-            {' '}<Link to="/privacy">Read the privacy policy</Link>.
+            {' '}<Link to="/pokemon-deal-finder/privacy">Read the privacy policy</Link>.
           </p>
           <div className="store-row">
             <StoreLink href={stores.chrome} name="Chrome Web Store" />

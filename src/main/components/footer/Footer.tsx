@@ -15,6 +15,7 @@ const Footer = () => {
           <Link to="/about">About</Link>
           <Link to="/contact">Contact</Link>
           <Link to="/privacy">Privacy</Link>
+          <Link to="/pokemon-deal-finder/privacy">Deal Finder privacy</Link>
         </nav>
         <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
       </div>

@@ -34,3 +34,6 @@ jobs:
       - name: Deploy to AWS S3
         run: |
           aws s3 sync build/ s3://${{ secrets.AWS_S3_BUCKET }}
+          # CloudFront requests /pokemon-deal-finder/privacy as that exact key.
+          # The privacy/ folder cannot also be a file, so copy the HTML onto the key.
+          aws s3 cp build/pokemon-deal-finder/privacy.html "s3://${{ secrets.AWS_S3_BUCKET }}/pokemon-deal-finder/privacy" --content-type "text/html; charset=utf-8"

@@ -1,0 +1,76 @@
+{
+  "title": "Privacy policy",
+  "subtitle": "Pokémon Deal Finder",
+  "operator": "Operator: LucrumWeb",
+  "effective": "Effective 10 December 2026",
+  "intro": "This page describes what the Pokémon Deal Finder browser extension does with information. The extension estimates whether a Pokémon card listed on eBay is under or over the market price. It is unofficial and is not affiliated with Nintendo, The Pokémon Company, or eBay.",
+  "sections": [
+    {
+      "heading": "Information that stays on your device",
+      "paragraphs": [
+        "Settings, an optional PriceCharting API key, card-match corrections, the price cache, the recent-deals list, and the position of the panel button are stored in the browser's extension storage. Removing the extension deletes that local copy. The extension does not include its own analytics or advertising."
+      ],
+      "list": [],
+      "after": []
+    },
+    {
+      "heading": "Card lookups",
+      "paragraphs": [
+        "To price a listing you are viewing, the extension parses the title and sends the card name, set, and number from your browser to:"
+      ],
+      "list": [
+        "TCGdex at api.tcgdex.net, for the catalog and raw market quotes.",
+        "pokemontcg.io, only if TCGdex does not return the card.",
+        "PokeInvest at pokeinvest.io, only when you open the panel on a graded listing, for a completed-sale median. Search badges do not call PokeInvest.",
+        "PriceCharting, only if you save your own API key. The key and the card name are sent to www.pricecharting.com."
+      ],
+      "after": [
+        "Card images are loaded from assets.tcgdex.net or images.pokemontcg.io. These requests do not include your email address or an eBay password."
+      ]
+    },
+    {
+      "heading": "Plans and payment",
+      "paragraphs": [
+        "Free allows 5 click checks a day. Basic is $6.99 a month and adds unlimited checks and badges. Premium is $12.99 a month and adds deal alerts. New installs include a 7-day Premium trial.",
+        "Checkout and the trial are provided by ExtensionPay. Stripe processes the payment. The extension does not see or store your card number. ExtensionPay receives an install key kept in extension storage, and the email and payment details you enter on their pages."
+      ],
+      "list": [],
+      "after": []
+    },
+    {
+      "heading": "Deal alerts",
+      "paragraphs": [
+        "If you use Premium alerts, the extension sends your ExtensionPay install key, an install id, the email address you type for alerts, and your alert settings (cards to watch or ignore, profit floor, quiet hours, and which channels are on) to LucrumWeb's API at hp2mvjnid5.execute-api.us-west-1.amazonaws.com. That API stores them in Amazon Web Services so the same listing is not sent twice. Email alerts go to the address you provided. Browser notifications stay on your device. The scanner reads public eBay listings. It does not receive your eBay password.",
+        "Unsubscribing turns email off. Removing the extension deletes the local copy. It does not by itself delete the server copy. Email drew@lucrumweb.com to delete the server profile."
+      ],
+      "list": [],
+      "after": []
+    },
+    {
+      "heading": "Sale of personal data",
+      "paragraphs": [
+        "LucrumWeb does not sell personal data. The extension does not share your email or alert settings with advertisers."
+      ],
+      "list": [],
+      "after": []
+    },
+    {
+      "heading": "Other services",
+      "paragraphs": [
+        "TCGdex, pokemontcg.io, PokeInvest, PriceCharting, eBay, ExtensionPay, Stripe, and Amazon have their own privacy policies and terms."
+      ],
+      "list": [],
+      "after": []
+    },
+    {
+      "heading": "Contact",
+      "paragraphs": [
+        "Operator: LucrumWeb.",
+        "Email: drew@lucrumweb.com",
+        "This policy is published at lucrumweb.com/pokemon-deal-finder/privacy."
+      ],
+      "list": [],
+      "after": []
+    }
+  ]
+}

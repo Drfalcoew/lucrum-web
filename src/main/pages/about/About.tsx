@@ -51,6 +51,8 @@ const About = () => {
             {' · '}
             <Link className="text-link" to="/pokemon-deal-finder">Pokémon Deal Finder</Link>
             {' · '}
+            <Link className="text-link" to="/pokemon-deal-finder/privacy">Privacy policy</Link>
+            {' · '}
             <Link className="text-link" to="/contact">Contact</Link>
           </p>
         </div>

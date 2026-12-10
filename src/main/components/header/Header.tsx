@@ -43,7 +43,9 @@ const Header = () => {
   const active = (label: string) => {
     if (label === 'Home') return pathname === '/' && hash === '';
     if (label === 'Services') return hash === '#services';
-    if (label === 'Products') return hash === '#products' || pathname === '/pokemon-deal-finder';
+    if (label === 'Products') {
+      return hash === '#products' || pathname === '/pokemon-deal-finder' || pathname.startsWith('/pokemon-deal-finder/');
+    }
     if (label === 'Packages') return pathname === '/getstarted';
     if (label === 'About') return pathname === '/about';
     return false;

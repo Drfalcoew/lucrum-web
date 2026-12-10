@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { SITE } from '../../data';
 import { usePageMeta } from '../../usePageMeta';
 
@@ -32,6 +33,9 @@ const Privacy = () => {
           </p>
           <p>
             Alert emails stop when you turn alerts off or when a Premium plan ends. To cancel, email {SITE.email} from the address on the plan.
+          </p>
+          <p>
+            <Link className="text-link" to="/pokemon-deal-finder/privacy">Pokémon Deal Finder privacy policy</Link>
           </p>
           <h2>Selling data</h2>
           <p>We do not sell personal information.</p>
