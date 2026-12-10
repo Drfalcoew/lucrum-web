@@ -5,9 +5,9 @@ const About = () => (
     <div className="wrap about-grid">
       <div className="about-copy">
         <p className="eyebrow">About</p>
-        <h2 id="about-heading">A small firm, with the work in house.</h2>
+        <h2 id="about-heading">A studio for the site and the tools.</h2>
         <p className="lede">
-          LucrumWeb is an advertising and marketing firm. We take the site, the video, and the promotion around them, so you can stay with your customers. We also ship our own tools, starting with Pokémon Deal Finder.
+          LucrumWeb designs and builds websites, runs the marketing around them, and ships its own browser tools. Pokémon Deal Finder is the first.
         </p>
         <p>
           <Link className="text-link" to="/about">More about the firm</Link>

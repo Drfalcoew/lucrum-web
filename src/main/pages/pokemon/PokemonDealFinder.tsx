@@ -2,8 +2,9 @@ import { Link } from 'react-router-dom';
 import { SITE, STORE_URLS, pokemonFaqs, pokemonPlans, productImages } from '../../data';
 import { usePageMeta } from '../../usePageMeta';
 import { useEffect } from 'react';
+import StudioBall from '../../components/StudioBall';
 
-const description = 'Pokémon Deal Finder shows estimated value, profit after eBay fees and shipping, and a deal score on Pokémon TCG listings. Free, Pro, and Premium plans for Chrome and Firefox.';
+const description = 'Pokémon Deal Finder shows estimated value, profit after eBay fees and shipping, and a deal score on Pokémon TCG listings. Free, Basic, and Premium plans for Chrome and Firefox. New installs include a 7-day Premium trial.';
 
 function StoreLink({ href, name }: { href: string; name: string }) {
   if (!href) {
@@ -68,6 +69,7 @@ const PokemonDealFinder = () => {
         <div className="hero-copy" style={{ width: 'min(1120px, calc(100% - 2.4rem))', margin: '0 auto', paddingTop: '6.5rem' }}>
           <div className="split">
             <div className="hero-panel">
+              <StudioBall />
               <p className="eyebrow">Browser extension</p>
               <h1 id="product-title">Pokémon Deal Finder</h1>
               <p className="deck">
@@ -103,7 +105,7 @@ const PokemonDealFinder = () => {
             </li>
             <li>
               <strong>Badges on search and carousels</strong>
-              Pro and Premium mark other listings in the results, so a better price is visible without opening each one.
+              Basic and Premium add automatic badges while you scroll search results and carousels. Free checks a listing when you open it, up to 5 a day.
             </li>
             <li>
               <strong>Grade and condition</strong>
@@ -142,8 +144,8 @@ const PokemonDealFinder = () => {
       <section className="section" id="plans" aria-labelledby="plans-heading" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <p className="eyebrow">Plans</p>
-          <h2 id="plans-heading">Free panel. Paid badges and alerts.</h2>
-          <p className="lede">The listing panel stays free. Search badges, graded comps, and alerts are paid.</p>
+          <h2 id="plans-heading">Five checks free. Badges and alerts when you want them.</h2>
+          <p className="lede">A new install includes 7 days of Premium. After that, Free is 5 card checks a day, on click, with no scrolling badges.</p>
           <div className="plan-grid three">
             {pokemonPlans.map((plan) => (
               <article key={plan.name} className={plan.featured ? 'plan-card is-featured' : 'plan-card'}>
@@ -161,7 +163,7 @@ const PokemonDealFinder = () => {
           <figure className="glass-frame" style={{ marginTop: '1.4rem', background: '#102833', maxWidth: 460 }}>
             <img
               src={productImages.plans.src}
-              alt="Plans screen listing Free at $0, Pro at $6.99 per month, and Premium at $12.99 per month."
+              alt="Plans screen listing Free at $0, Basic at $6.99 per month, and Premium at $12.99 per month."
               width={productImages.plans.width}
               height={productImages.plans.height}
               loading="lazy"

@@ -10,7 +10,6 @@ const Hero = () => (
           alt="A bright marble hall of robed figures walking toward a glowing arch of circuitry and light."
           width={1792}
           height={1024}
-          fetchPriority="high"
         />
       </picture>
       <div className="hero-scrim" />
@@ -20,7 +19,7 @@ const Hero = () => (
         <p className="eyebrow">Advertising and marketing</p>
         <h1 id="hero-title">LucrumWeb</h1>
         <p className="deck">
-          Websites, video, and browser tools from a small California firm, with a direct line to Drew Foster.
+          Web design, marketing, and browser tools from the LucrumWeb studio.
         </p>
         <div className="hero-actions">
           <Link className="btn btn-light" to="/contact">Start a project</Link>

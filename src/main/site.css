@@ -366,7 +366,7 @@ body {
   background: rgba(153, 202, 225, 0.35);
   margin-bottom: 0.9rem;
 }
-.service-card h3, .package-card h2, .package-card h3, .plan-card h3, .info-card h3 {
+.service-card h3, .package-card h2, .package-card h3, .plan-card h3, .info-card h2, .info-card h3 {
   margin: 0 0 0.45rem;
   font-size: 1.45rem;
   color: #1a4558;
@@ -435,6 +435,16 @@ body {
   color: #b7e3f6;
 }
 .product-card .card-more { color: #f4fbff; }
+.studio-ball {
+  width: 64px;
+  height: 64px;
+  display: block;
+  margin-bottom: 0.8rem;
+  filter: drop-shadow(0 0 14px rgba(196, 55, 55, 0.45));
+}
+.hero-panel .studio-ball { width: 76px; height: 76px; }
+.product-card .studio-ball { width: 52px; height: 52px; margin: 0.15rem 0 0.55rem 0.15rem; }
+
 .product-card .glass-frame img {
   max-height: 240px;
   object-fit: cover;
@@ -687,6 +697,14 @@ body {
   .hero-panel { animation: rise 0.7s ease both; }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .studio-ball { animation: ball-turn 22s linear infinite; }
+}
+
+@keyframes ball-turn {
+  to { transform: rotate(360deg); }
+}
+
 @keyframes rise {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
@@ -725,7 +743,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero-panel, .service-card, .product-card, .package-card, .plan-card, .btn, .site-header {
+  .hero-panel, .service-card, .product-card, .package-card, .plan-card, .btn, .site-header, .studio-ball {
     animation: none !important;
     transition: none !important;
   }

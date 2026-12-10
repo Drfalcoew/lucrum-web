@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { catalog, productImages } from '../../data';
+import StudioBall from '../StudioBall';
 
 const Products = () => (
   <section className="section band" id="products" aria-labelledby="products-heading">
@@ -16,6 +17,8 @@ const Products = () => (
           const inner = (
             <>
               {item.status === 'ready' ? (
+                <>
+                <StudioBall />
                 <figure className="glass-frame">
                   <img
                     src={productImages.panel.src}
@@ -25,6 +28,7 @@ const Products = () => (
                     loading="lazy"
                   />
                 </figure>
+                </>
               ) : (
                 <div className="soon-mark">Coming soon</div>
               )}

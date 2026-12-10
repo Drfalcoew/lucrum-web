@@ -21,7 +21,7 @@ const Privacy = () => {
         <div className="wrap prose">
           <h2>This website</h2>
           <p>
-            If you email {SITE.person}, we receive whatever you include: your name, email address, phone number, and the message. We use that to reply and to do the work you asked about.
+            If you email the studio, we receive whatever you include: your name, email address, phone number, and the message. We use that to reply and to do the work you asked about.
           </p>
           <p>
             The contact form on this site opens your email app. It does not store the message on lucrumweb.com. This website does not use third-party advertising or analytics.
@@ -37,7 +37,7 @@ const Privacy = () => {
           <p>We do not sell personal information.</p>
           <h2>Questions</h2>
           <p>
-            {SITE.person}<br />
+            LucrumWeb<br />
             <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br />
             <a href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a>
           </p>

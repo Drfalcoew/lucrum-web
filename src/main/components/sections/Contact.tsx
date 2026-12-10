@@ -10,9 +10,9 @@ const Contact = () => {
       <div className="wrap">
         <div>
           <p className="eyebrow">Contact</p>
-          <h2 id="contact-heading">Tell Drew what you want to build.</h2>
+          <h2 id="contact-heading">Tell us what you want to build.</h2>
           <p className="lede">
-            A site, a video, or a question about the extensions. You will reach {SITE.person} directly.
+            A site, a campaign, or a question about an extension. The studio reads {SITE.email}.
           </p>
           <p className="contact-person">
             <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
@@ -21,7 +21,7 @@ const Contact = () => {
           </p>
           <div className="contact-actions">
             <a className="btn btn-light" href={`mailto:${SITE.email}?subject=LucrumWeb%20project%20inquiry`}>
-              Email Drew
+              Email the studio
             </a>
             <Link className="btn btn-ghost" to="/contact">Write a message</Link>
           </div>

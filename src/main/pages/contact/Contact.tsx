@@ -9,8 +9,8 @@ const ContactPage = () => {
   const [note, setNote] = useState('');
 
   usePageMeta(
-    'Contact Drew Foster | LucrumWeb',
-    'Email or call Drew Foster at LucrumWeb. Messages open in your email app and are not stored on this website.',
+    'Contact LucrumWeb',
+    'Email drew@lucrumweb.com or call +1 909-358-5018. Messages open in your email app and are not stored on this website.',
     '/contact',
   );
 
@@ -44,7 +44,7 @@ const ContactPage = () => {
       <div className="page-hero">
         <div className="wrap">
           <p className="eyebrow">Contact</p>
-          <h1>Talk with Drew Foster.</h1>
+          <h1>Write to the studio.</h1>
           <p>Email or call. The form opens your own email app. This site does not store the message.</p>
         </div>
       </div>
@@ -52,11 +52,11 @@ const ContactPage = () => {
         <div className="wrap split">
           <div>
             <div className="call-card">
-              <h2>Direct</h2>
-              <p className="lede">Drew Foster answers these.</p>
+              <h2>Studio</h2>
+              <p className="lede">LucrumWeb answers these.</p>
               <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
               <div className="stack">
-                <a className="btn btn-deep" href={`mailto:${SITE.email}`}>Email Drew</a>
+                <a className="btn btn-deep" href={`mailto:${SITE.email}`}>Email the studio</a>
                 <a className="btn btn-line" href={`tel:${SITE.phoneTel}`}>Call {SITE.phoneDisplay}</a>
               </div>
               <div className="social-row">

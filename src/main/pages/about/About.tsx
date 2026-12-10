@@ -1,34 +1,25 @@
 import { Link } from 'react-router-dom';
 import { usePageMeta } from '../../usePageMeta';
 
-const stories = [
+const pillars = [
   {
-    title: 'Who we are',
-    image: '/about/about_us_office.webp',
-    alt: 'Illustration of two people at computers, with charts floating around the desks.',
-    dark: true,
-    copy: 'LucrumWeb is a small advertising and marketing firm based in California. We design and build websites, produce video, and shape the campaigns around them. The team stays small on purpose: you work with the people doing the work.',
+    title: 'Web design and development',
+    copy: 'Sites that state the offer clearly, load cleanly, and give a visitor one next step.',
   },
   {
-    title: 'What we are here for',
-    image: '/about/digital_marketing_2.webp',
-    alt: 'Illustration of a laptop surrounded by charts, an envelope, a target, and a megaphone.',
-    dark: false,
-    copy: 'Make a business easier to understand and easier to choose. We focus on the site, the story, and the follow-through. We do not promise a revenue number. We promise finished work with a clear scope.',
+    title: 'Marketing',
+    copy: 'Video, search, and social pointed the same way, so the site and the campaign agree.',
   },
   {
-    title: 'What that looks like',
-    image: '/about/services.webp',
-    alt: 'Illustration of a phone, a megaphone, a target, and a magnifying glass.',
-    dark: false,
-    copy: 'Web development, video, AI where it actually helps, and support after launch. The same shop builds its own browser extensions. Pokémon Deal Finder is the first one on the site.',
+    title: 'Browser tools',
+    copy: 'Extensions built in the same studio. Pokémon Deal Finder is the first, for eBay Pokémon TCG listings.',
   },
 ];
 
 const About = () => {
   usePageMeta(
     'About LucrumWeb',
-    'LucrumWeb is a small California advertising and marketing firm. We build websites, produce video, and ship our own browser tools.',
+    'LucrumWeb is a studio for web design and development, marketing, and the browser tools it ships, including Pokémon Deal Finder.',
     '/about',
   );
 
@@ -36,28 +27,31 @@ const About = () => {
     <>
       <div className="page-hero">
         <div className="wrap">
-          <p className="eyebrow">About</p>
-          <h1>A small firm in California.</h1>
-          <p>Websites, video, and the promotion around them. Plus the tools we build for ourselves.</p>
+          <p className="eyebrow">The studio</p>
+          <h1>LucrumWeb</h1>
+          <p>Web design and development, marketing, and the browser tools the studio ships.</p>
         </div>
       </div>
       <div className="page">
         <div className="wrap">
-          {stories.map((story) => (
-            <article className="story" key={story.title}>
-              <figure className={story.dark ? 'story-figure' : 'story-figure light'}>
-                <img src={story.image} alt={story.alt} loading="lazy" />
-              </figure>
-              <div className="story-copy">
-                <h2>{story.title}</h2>
-                <p className="lede">{story.copy}</p>
-              </div>
-            </article>
-          ))}
-          <p>
-            <Link className="text-link" to="/#services">See the services</Link>
+          <p className="lede">
+            LucrumWeb is a studio. The client work is websites and the marketing around them. The same shop builds and sells its own browser extensions, starting with Pokémon Deal Finder.
+          </p>
+          <div className="service-grid" style={{ marginTop: '2rem' }}>
+            {pillars.map((pillar, index) => (
+              <article className="info-card" key={pillar.title}>
+                <p className="plan-flag">0{index + 1}</p>
+                <h2 className="pillar-title">{pillar.title}</h2>
+                <p>{pillar.copy}</p>
+              </article>
+            ))}
+          </div>
+          <p style={{ marginTop: '2rem' }}>
+            <Link className="text-link" to="/#services">Services</Link>
             {' · '}
             <Link className="text-link" to="/pokemon-deal-finder">Pokémon Deal Finder</Link>
+            {' · '}
+            <Link className="text-link" to="/contact">Contact</Link>
           </p>
         </div>
       </div>
