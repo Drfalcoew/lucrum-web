@@ -7,7 +7,7 @@ const About = () => (
         <p className="eyebrow">About</p>
         <h2 id="about-heading">A studio for the site and the tools.</h2>
         <p className="lede">
-          LucrumWeb designs and builds websites, runs the marketing around them, and ships its own browser tools. Pokémon Deal Finder is the first.
+          LucrumWeb designs and builds websites, runs the marketing around them, and ships browser tools. Pokémon Deal Finder and DC Deal Finder are ready to install.
         </p>
         <p>
           <Link className="text-link" to="/about">More about the firm</Link>

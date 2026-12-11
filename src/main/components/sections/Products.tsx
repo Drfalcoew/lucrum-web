@@ -1,7 +1,48 @@
 import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
-import { catalog, productImages, STORE_URLS } from '../../data';
+import { CatalogCard, catalog, productImages } from '../../data';
 import StudioBall from '../StudioBall';
+import StudioCar from '../StudioCar';
+
+function ProductVisual({ item }: { item: CatalogCard }) {
+  if (item.id === 'pokemon-deal-finder') {
+    return (
+      <>
+        <StudioBall />
+        <figure className="glass-frame">
+          <img
+            className="product-promo"
+            src={productImages.promo.src}
+            alt="Pokémon Deal Finder promo with a Charizard card and a plus $301 steal badge."
+            width={productImages.promo.width}
+            height={productImages.promo.height}
+            loading="lazy"
+          />
+        </figure>
+      </>
+    );
+  }
+  if (item.id === 'dc-deal-finder') {
+    return (
+      <>
+        <div className="car-lane">
+          <StudioCar />
+        </div>
+        <figure className="glass-frame product-icon-frame">
+          <img
+            className="product-icon"
+            src={productImages.dcIcon.src}
+            alt="DC Deal Finder icon."
+            width={productImages.dcIcon.width}
+            height={productImages.dcIcon.height}
+            loading="lazy"
+          />
+        </figure>
+      </>
+    );
+  }
+  return <div className="soon-mark">Coming soon</div>;
+}
 
 const Products = () => (
   <section className="section band" id="products" aria-labelledby="products-heading">
@@ -10,30 +51,14 @@ const Products = () => (
         <p className="eyebrow">From the lab</p>
         <h2 id="products-heading">Tools we ship</h2>
         <p className="lede">
-          Browser extensions built in the same shop as the client work. One is ready to look at. Two slots are still open.
+          Browser extensions from the studio. Two are ready to look at. One slot is still open.
         </p>
       </div>
       <div className="product-grid">
         {catalog.map((item) => {
           const inner = (
             <>
-              {item.status === 'ready' ? (
-                <>
-                <StudioBall />
-                <figure className="glass-frame">
-                  <img
-                    className="product-promo"
-                    src={productImages.promo.src}
-                    alt="Pokémon Deal Finder promo with a Charizard card and a plus $301 steal badge."
-                    width={productImages.promo.width}
-                    height={productImages.promo.height}
-                    loading="lazy"
-                  />
-                </figure>
-                </>
-              ) : (
-                <div className="soon-mark">Coming soon</div>
-              )}
+              <ProductVisual item={item} />
               <p className="product-kicker">{item.kicker}</p>
               <h3>{item.name}</h3>
               <p>{item.summary}</p>
@@ -49,24 +74,25 @@ const Products = () => (
               {inner}
             </article>
           );
-          if (item.id === 'pokemon-deal-finder') {
-            const stores = [
-              { href: STORE_URLS.pokemonDealFinder.chrome, name: 'Chrome Web Store' },
-              { href: STORE_URLS.pokemonDealFinder.firefox, name: 'Firefox Add-ons' },
-            ];
+          const stores = (item.stores ?? []).filter((store) => store.href);
+          if (stores.length > 0 || item.privacyHref) {
             return (
               <div key={item.id} className="product-stack">
                 {card}
-                <div className="product-stores">
-                  {stores.filter((store) => store.href).map((store) => (
-                    <a key={store.name} href={store.href} target="_blank" rel="noopener noreferrer">
-                      {store.name}
-                    </a>
-                  ))}
-                </div>
-                <Link className="product-privacy" to="/pokemon-deal-finder/privacy">
-                  Privacy policy
-                </Link>
+                {stores.length > 0 && (
+                  <div className="product-stores">
+                    {stores.map((store) => (
+                      <a key={store.href} href={store.href} target="_blank" rel="noopener noreferrer">
+                        {store.name}
+                      </a>
+                    ))}
+                  </div>
+                )}
+                {item.privacyHref && (
+                  <Link className="product-privacy" to={item.privacyHref}>
+                    Privacy policy
+                  </Link>
+                )}
               </div>
             );
           }

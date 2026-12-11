@@ -12,14 +12,14 @@ const pillars = [
   },
   {
     title: 'Browser tools',
-    copy: 'Extensions built in the same studio. Pokémon Deal Finder is the first, for eBay Pokémon TCG listings.',
+    copy: 'Pokémon Deal Finder checks eBay Pokémon TCG listings. DC Deal Finder is a used car deal finder for Facebook Marketplace and OfferUp, and also covers phones, computers, and electronics.',
   },
 ];
 
 const About = () => {
   usePageMeta(
     'About LucrumWeb',
-    'LucrumWeb is a studio for web design and development, marketing, and the browser tools it ships, including Pokémon Deal Finder.',
+    'LucrumWeb is a studio for web design and development, marketing, and browser tools, including Pokémon Deal Finder and DC Deal Finder.',
     '/about',
   );
 
@@ -35,7 +35,7 @@ const About = () => {
       <div className="page">
         <div className="wrap">
           <p className="lede">
-            LucrumWeb is a studio. The client work is websites and the marketing around them. The same shop builds and sells its own browser extensions, starting with Pokémon Deal Finder.
+            LucrumWeb is a studio. The client work is websites and the marketing around them. Pokémon Deal Finder is the studio's eBay tool for Pokémon TCG. DC Deal Finder, listed with it, is a used car deal finder for Facebook Marketplace and OfferUp.
           </p>
           <div className="service-grid" style={{ marginTop: '2rem' }}>
             {pillars.map((pillar, index) => (
@@ -50,6 +50,8 @@ const About = () => {
             <Link className="text-link" to="/#services">Services</Link>
             {' · '}
             <Link className="text-link" to="/pokemon-deal-finder">Pokémon Deal Finder</Link>
+            {' · '}
+            <Link className="text-link" to="/dc-deal-finder">DC Deal Finder</Link>
             {' · '}
             <Link className="text-link" to="/pokemon-deal-finder/privacy">Privacy policy</Link>
             {' · '}

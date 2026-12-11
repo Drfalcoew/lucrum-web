@@ -40,7 +40,10 @@ test('homepage product card links to both listings in a new tab', () => {
     </MemoryRouter>,
   );
 
-  expectStoreLink(screen.getByRole('link', { name: 'Chrome Web Store' }), CHROME);
+  const chrome = screen.getAllByRole('link', { name: 'Chrome Web Store' })
+    .find((link) => link.getAttribute('href') === CHROME);
+  expect(chrome).toBeTruthy();
+  expectStoreLink(chrome as HTMLElement, CHROME);
   expectStoreLink(screen.getByRole('link', { name: 'Firefox Add-ons' }), FIREFOX);
-  expect(screen.getByRole('link', { name: /View the extension/i }).getAttribute('href')).toBe('/pokemon-deal-finder');
+  expect(screen.getByRole('link', { name: /Pokémon Deal Finder/i }).getAttribute('href')).toBe('/pokemon-deal-finder');
 });
