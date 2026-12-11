@@ -31,7 +31,9 @@ test('DC Deal Finder page links to the Chrome Web Store and does not invent pric
   expect(screen.getByText('Dealer blocking')).toBeTruthy();
   expect(screen.getByText('Seller risk')).toBeTruthy();
   expect(screen.getByRole('img', { name: 'DC Deal Finder icon.' }).getAttribute('src')).toBe('/products/dc-deal-finder.jpg');
-  expect(document.querySelector('.hero-panel .studio-car')).toBeTruthy();
+  const car = document.querySelector('.hero-panel .studio-car');
+  expect(car).toBeTruthy();
+  expect(car?.querySelector('g')?.getAttribute('transform')).toBe('translate(92 0) scale(-1 1)');
   expectStoreLink(screen.getByRole('link', { name: /Chrome Web Store/i }), CHROME);
   expect(screen.queryByText(/\$/)).toBeNull();
   expect(screen.queryByText(/rating/i)).toBeNull();
