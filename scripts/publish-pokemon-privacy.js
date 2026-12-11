@@ -350,7 +350,8 @@ function main() {
     '<p class="policy-sub">On Facebook Marketplace and OfferUp, check a used car with a profit meter, dealer blocking, and seller risk. The same check covers vehicles, phones, computers, and electronics.</p>',
     '<div class="store-row">' + dcButton + '</div>',
     '<p class="policy-line">The Chrome Web Store listing offers in-app purchases. Pricing is on the store page.</p>',
-    '<img src="/products/dc-deal-finder.jpg" alt="DC Deal Finder icon." width="128" height="128" />',
+    '<img src="/products/dc-deal-finder.png" alt="DC Deal Finder promo with a sports coupe and a profit meter for Marketplace and OfferUp." width="880" height="560" />',
+    '<p class="policy-line">Profit meter, dealer blocking, and seller risk on Marketplace and OfferUp.</p>',
     '</div>',
     '</div>',
     '<div class="page">',
@@ -386,7 +387,7 @@ function main() {
     'dealer blocking',
     'seller risk',
     'phones, computers, and electronics',
-    '/products/dc-deal-finder.jpg',
+    '/products/dc-deal-finder.png',
     'in-app purchases',
   ];
   dcRequired.forEach((phrase) => {

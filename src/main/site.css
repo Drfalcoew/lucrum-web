@@ -376,20 +376,16 @@ body {
   align-content: center;
 }
 .dc-mark {
-  width: max-content;
+  width: 100%;
   max-width: 100%;
-  margin: 0 auto;
-  display: grid;
-  justify-items: center;
-  text-align: center;
-  padding: 0.75rem 0.9rem 0.5rem;
+  margin: 0;
 }
 .product-hero .dc-mark img {
-  width: 168px;
-  height: 168px;
-  max-width: 100%;
-  object-fit: contain;
-  background: #111;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: cover;
+  background: #07141c;
 }
 .dc-points {
   display: grid;
@@ -631,19 +627,6 @@ body {
   object-fit: contain;
   object-position: center;
   background: #07141c;
-}
-.product-icon-frame {
-  min-height: 168px;
-  display: grid;
-  place-items: center;
-}
-.product-card .glass-frame img.product-icon {
-  width: 128px;
-  height: 128px;
-  max-height: none;
-  margin: 0.35rem auto;
-  object-fit: contain;
-  background: #fff;
 }
 .glass-frame {
   margin: 0 0 0.9rem;
