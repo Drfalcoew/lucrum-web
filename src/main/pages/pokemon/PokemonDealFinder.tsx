@@ -62,12 +62,12 @@ const PokemonDealFinder = () => {
 
   return (
     <>
-      <section className="hero" style={{ minHeight: 'auto' }} aria-labelledby="product-title">
+      <section className="hero product-hero" aria-labelledby="product-title">
         <div className="hero-media" aria-hidden="true">
           <img src="/ethereal_0_sm.webp" alt="" width={960} height={548} />
           <div className="hero-scrim" />
         </div>
-        <div className="hero-copy" style={{ width: 'min(1120px, calc(100% - 2.4rem))', margin: '0 auto', paddingTop: '6.5rem' }}>
+        <div className="hero-copy">
           <div className="split">
             <div className="hero-panel">
               <StudioBall />
@@ -80,12 +80,12 @@ const PokemonDealFinder = () => {
                 <StoreLink href={stores.chrome} name="Chrome Web Store" />
                 <StoreLink href={stores.firefox} name="Firefox Add-ons" />
               </div>
-              <p className="fine" style={{ color: '#d5e8f2' }}>Available on the Chrome Web Store and Firefox Add-ons.</p>
+              <p className="fine">Available on the Chrome Web Store and Firefox Add-ons.</p>
             </div>
-            <figure className="glass-frame">
+            <figure className="glass-frame product-shot">
               <img
                 src={productImages.panel.src}
-                alt="Listing panel for a Charizard sale, with estimated market, net profit, and a thin deal score."
+                alt="eBay listing for a Charizard card with the Pokémon Deal Finder panel showing a 96 steal score, fees, net profit, and a PSA grade curve."
                 width={productImages.panel.width}
                 height={productImages.panel.height}
               />
@@ -118,17 +118,17 @@ const PokemonDealFinder = () => {
             </li>
           </ul>
           <div className="gallery">
-            <figure className="glass-frame">
+            <figure className="glass-frame product-shot">
               <img
                 src={productImages.badges.src}
-                alt="Three listing cards with green deal badges showing an estimated price and a score such as Steal or Fair."
+                alt="eBay search results with deal score badges on Charizard, Blastoise, Venusaur, and Zapdos listings."
                 width={productImages.badges.width}
                 height={productImages.badges.height}
                 loading="lazy"
               />
-              <figcaption>Badges on a row of similar listings.</figcaption>
+              <figcaption>Badges on search results as you scroll.</figcaption>
             </figure>
-            <figure className="glass-frame">
+            <figure className="glass-frame product-shot">
               <img
                 src={productImages.settings.src}
                 alt="Extension settings for eBay fee percent, shipping cost, target return, and minimum profit."
@@ -161,15 +161,15 @@ const PokemonDealFinder = () => {
               </article>
             ))}
           </div>
-          <figure className="glass-frame" style={{ marginTop: '1.4rem', background: '#102833', maxWidth: 460 }}>
+          <figure className="glass-frame product-shot product-plans-shot">
             <img
               src={productImages.plans.src}
-              alt="Plans screen listing Free at $0, Basic at $6.99 per month, and Premium at $12.99 per month."
+              alt="Plans view with Free at $0, Basic at $6.99 per month, and Premium at $12.99 per month during a 7-day free trial."
               width={productImages.plans.width}
               height={productImages.plans.height}
               loading="lazy"
             />
-            <figcaption>The plans screen inside the extension.</figcaption>
+            <figcaption>Free, Basic, and Premium. A new install includes 7 days of Premium.</figcaption>
           </figure>
         </div>
       </section>

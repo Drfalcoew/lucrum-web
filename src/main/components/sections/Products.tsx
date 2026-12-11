@@ -22,10 +22,11 @@ const Products = () => (
                 <StudioBall />
                 <figure className="glass-frame">
                   <img
-                    src={productImages.panel.src}
-                    alt="Pokémon Deal Finder panel showing a Charizard estimate, profit after fees, and a deal score."
-                    width={productImages.panel.width}
-                    height={productImages.panel.height}
+                    className="product-promo"
+                    src={productImages.promo.src}
+                    alt="Pokémon Deal Finder promo with a Charizard card and a plus $301 steal badge."
+                    width={productImages.promo.width}
+                    height={productImages.promo.height}
                     loading="lazy"
                   />
                 </figure>

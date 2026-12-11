@@ -213,8 +213,9 @@ export const pokemonFaqs = [
 ] as const;
 
 export const productImages = {
-  panel: { src: '/products/listing-panel.webp', width: 680, height: 974 },
-  badges: { src: '/products/search-badges.webp', width: 1520, height: 544 },
+  panel: { src: '/products/listing-panel.webp', width: 1280, height: 800 },
+  badges: { src: '/products/search-badges.webp', width: 1280, height: 800 },
   settings: { src: '/products/settings.webp', width: 840, height: 954 },
-  plans: { src: '/products/plans.webp', width: 840, height: 1438 },
+  plans: { src: '/products/plans.webp', width: 1280, height: 800 },
+  promo: { src: '/products/promo.webp', width: 440, height: 280 },
 } as const;
