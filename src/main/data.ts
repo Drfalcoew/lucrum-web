@@ -1,10 +1,7 @@
 /**
  * Editable site copy and product config.
  *
- * Pokémon Deal Finder buttons read STORE_URLS. An empty string stays on
- * "Coming soon".
- *
- * Car Deal Finder's name and summary are the working copy. Change them here.
+ * Store buttons read STORE_URLS. An empty string stays on "Coming soon".
  */
 export const SITE = {
   name: 'LucrumWeb',
@@ -25,7 +22,15 @@ export const STORE_URLS = {
     chrome: 'https://chromewebstore.google.com/detail/efpgagbihlklfjdapcnomcnnmgcdjjbd',
     firefox: 'https://addons.mozilla.org/en-US/firefox/addon/pokemon-deal-finder-ebay/',
   },
+  dcDealFinder: {
+    chrome: 'https://chromewebstore.google.com/detail/dc-deal-finder/idddfdepflinbjemngidpblolnnpopnk',
+  },
 } as const;
+
+export interface CatalogStoreLink {
+  href: string;
+  name: string;
+}
 
 export interface CatalogCard {
   id: string;
@@ -34,6 +39,8 @@ export interface CatalogCard {
   status: 'ready' | 'soon';
   href?: string;
   kicker: string;
+  privacyHref?: string;
+  stores?: readonly CatalogStoreLink[];
 }
 
 export const catalog: CatalogCard[] = [
@@ -45,13 +52,23 @@ export const catalog: CatalogCard[] = [
     status: 'ready',
     href: '/pokemon-deal-finder',
     kicker: 'Chrome and Firefox',
+    privacyHref: '/pokemon-deal-finder/privacy',
+    stores: [
+      { href: STORE_URLS.pokemonDealFinder.chrome, name: 'Chrome Web Store' },
+      { href: STORE_URLS.pokemonDealFinder.firefox, name: 'Firefox Add-ons' },
+    ],
   },
   {
-    id: 'car-deal-finder',
-    name: 'Car Deal Finder',
-    summary: 'Spots underpriced cars in listings so you can find deals faster.',
-    status: 'soon',
-    kicker: 'Coming soon',
+    id: 'dc-deal-finder',
+    name: 'DC Deal Finder',
+    summary:
+      'Used car deal finder for Facebook Marketplace and OfferUp. Profit meter, dealer blocking, and seller risk. Also phones, computers, and electronics.',
+    status: 'ready',
+    href: '/dc-deal-finder',
+    kicker: 'Chrome',
+    stores: [
+      { href: STORE_URLS.dcDealFinder.chrome, name: 'Chrome Web Store' },
+    ],
   },
   {
     id: 'lab',
@@ -218,4 +235,5 @@ export const productImages = {
   settings: { src: '/products/settings.webp', width: 840, height: 954 },
   plans: { src: '/products/plans.webp', width: 1280, height: 800 },
   promo: { src: '/products/promo.webp', width: 440, height: 280 },
+  dcIcon: { src: '/products/dc-deal-finder.jpg', width: 128, height: 128 },
 } as const;

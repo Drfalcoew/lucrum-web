@@ -7,7 +7,7 @@ import { usePageMeta } from '../../usePageMeta';
 const Home = () => {
   usePageMeta(
     'LucrumWeb | Advertising, marketing, and browser tools',
-    'LucrumWeb is a California advertising and marketing firm. We build websites, produce video, and ship browser tools, including Pokémon Deal Finder.',
+    'LucrumWeb is a California advertising and marketing firm. We build websites, produce video, and ship browser tools, including Pokémon Deal Finder and DC Deal Finder.',
     '/',
   );
 

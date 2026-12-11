@@ -10,6 +10,7 @@ import GetStarted from './main/pages/get-started/GetStarted';
 import Privacy from './main/pages/privacy/Privacy';
 import PokemonDealFinder from './main/pages/pokemon/PokemonDealFinder';
 import PokemonPrivacy from './main/pages/pokemon/PokemonPrivacy';
+import DcDealFinder from './main/pages/dc/DcDealFinder';
 import Profile from './main/components/profiles/Profile';
 import NotFound from './main/pages/NotFound';
 import ScrollToTop from './reusable-components/ScrollToTop';
@@ -30,6 +31,10 @@ const MarketingSite = () => (
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/pokemon-deal-finder" element={<PokemonDealFinder />} />
+        <Route path="/dc-deal-finder" element={<DcDealFinder />} />
+        <Route path="/dc-deal-finder/" element={<DcDealFinder />} />
+        <Route path="/dc-deal-finder.html" element={<DcDealFinder />} />
+        <Route path="/dc-deal-finder/index.html" element={<DcDealFinder />} />
         <Route path="/pokemon-deal-finder/" element={<PokemonDealFinder />} />
         <Route path="/pokemon-deal-finder.html" element={<PokemonDealFinder />} />
         <Route path="/pokemon-deal-finder/index.html" element={<PokemonDealFinder />} />

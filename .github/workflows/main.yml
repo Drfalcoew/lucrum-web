@@ -32,9 +32,72 @@ jobs:
           aws-region: us-west-1
 
       - name: Deploy to AWS S3
+        env:
+          S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
         run: |
-          aws s3 sync build/ s3://${{ secrets.AWS_S3_BUCKET }}
+          set -euo pipefail
+          HTML_CACHE="no-cache, no-store, must-revalidate"
+          HTML_TYPE="text/html; charset=utf-8"
+          # HTML and other non-hashed files (index.html, product pages, images
+          # copied from public/) must revalidate. Browsers and CloudFront were
+          # holding a stale index.html after the previous deploy.
+          aws s3 sync build/ "s3://${S3_BUCKET}" \
+            --exclude "static/*" \
+            --exclude "static/*/*" \
+            --exclude "static/*/*/*" \
+            --exclude "static/*/*/*/*" \
+            --cache-control "${HTML_CACHE}"
+          # Hashed CRA assets under build/static/ are content-addressed.
+          aws s3 sync build/static/ "s3://${S3_BUCKET}/static/" \
+            --cache-control "max-age=31536000, immutable"
           # CloudFront requests these paths as exact keys. A folder cannot also
           # be a file on disk, so copy the HTML onto each extensionless key.
-          aws s3 cp build/pokemon-deal-finder.html "s3://${{ secrets.AWS_S3_BUCKET }}/pokemon-deal-finder" --content-type "text/html; charset=utf-8"
-          aws s3 cp build/pokemon-deal-finder/privacy.html "s3://${{ secrets.AWS_S3_BUCKET }}/pokemon-deal-finder/privacy" --content-type "text/html; charset=utf-8"
+          aws s3 cp build/pokemon-deal-finder.html "s3://${S3_BUCKET}/pokemon-deal-finder" \
+            --content-type "${HTML_TYPE}" \
+            --cache-control "${HTML_CACHE}"
+          aws s3 cp build/pokemon-deal-finder/privacy.html "s3://${S3_BUCKET}/pokemon-deal-finder/privacy" \
+            --content-type "${HTML_TYPE}" \
+            --cache-control "${HTML_CACHE}"
+          aws s3 cp build/dc-deal-finder.html "s3://${S3_BUCKET}/dc-deal-finder" \
+            --content-type "${HTML_TYPE}" \
+            --cache-control "${HTML_CACHE}"
+
+      - name: Invalidate CloudFront
+        env:
+          CLOUDFRONT_DISTRIBUTION_ID: ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }}
+        run: |
+          set -u
+          warn() {
+            echo "::warning::$*"
+          }
+          DIST_ID="$(printf '%s' "${CLOUDFRONT_DISTRIBUTION_ID:-}" | tr -d '[:space:]')"
+          if [ -z "${DIST_ID}" ]; then
+            echo "CLOUDFRONT_DISTRIBUTION_ID is empty. Looking up the distribution for lucrumweb.com."
+            if ! aws cloudfront list-distributions --output json > /tmp/cf-dists.json 2>/tmp/cf-dists.err; then
+              ERR="$(tr '\n' ' ' < /tmp/cf-dists.err | cut -c1-400)"
+              warn "CloudFront invalidation skipped. Set the CLOUDFRONT_DISTRIBUTION_ID secret to the distribution for lucrumweb.com, or grant the deploy IAM user cloudfront:ListDistributions and cloudfront:CreateInvalidation. list-distributions failed: ${ERR}"
+              exit 0
+            fi
+            set +e
+            DIST_ID="$(python3 scripts/find-cloudfront-distribution.py /tmp/cf-dists.json 2>/tmp/cf-discover.err)"
+            DISCOVER_STATUS=$?
+            set -e
+            DETAIL="$(tr '\n' ' ' < /tmp/cf-discover.err | cut -c1-300)"
+            if [ "${DISCOVER_STATUS}" -ne 0 ]; then
+              if [ "${DISCOVER_STATUS}" -eq 3 ]; then
+                warn "CloudFront invalidation skipped. More than one distribution lists lucrumweb.com (${DETAIL}). Set CLOUDFRONT_DISTRIBUTION_ID to the one that serves the site."
+              elif [ "${DISCOVER_STATUS}" -eq 4 ]; then
+                warn "CloudFront invalidation skipped. list-distributions was truncated before a lucrumweb.com alias was found. Set CLOUDFRONT_DISTRIBUTION_ID."
+              else
+                warn "CloudFront invalidation skipped. No distribution alias matched lucrumweb.com or www.lucrumweb.com. Set the CLOUDFRONT_DISTRIBUTION_ID secret, and grant cloudfront:CreateInvalidation."
+              fi
+              exit 0
+            fi
+            echo "Auto-discovered CloudFront distribution ${DIST_ID}."
+          fi
+          if aws cloudfront create-invalidation --distribution-id "${DIST_ID}" --paths "/*"; then
+            echo "Invalidated CloudFront distribution ${DIST_ID} for /*."
+          else
+            warn "CloudFront invalidation failed for distribution ${DIST_ID}. Grant the deploy IAM user cloudfront:CreateInvalidation on that distribution. S3 sync already finished."
+            exit 0
+          fi

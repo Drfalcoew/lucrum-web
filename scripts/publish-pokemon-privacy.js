@@ -4,8 +4,8 @@
  * (pokemon-deal-finder/ -> pokemon-deal-finder/index.html,
  * privacy/ -> privacy/index.html).
  * An extensionless key cannot live next to a same-named directory on disk,
- * so the deploy copies pokemon-deal-finder.html and privacy.html onto those
- * keys with an HTML content type.
+ * so the deploy copies pokemon-deal-finder.html, privacy.html, and
+ * dc-deal-finder.html onto those keys with an HTML content type.
  */
 const fs = require('fs');
 const path = require('path');
@@ -199,6 +199,19 @@ function readStoreUrls() {
   return { chrome: pick('chrome'), firefox: pick('firefox') };
 }
 
+function readDcStoreUrl() {
+  const source = fs.readFileSync(path.join(root, 'src/main/data.ts'), 'utf8');
+  const block = source.match(/dcDealFinder:\s*\{([\s\S]*?)\n {2}\}/);
+  if (!block) {
+    throw new Error('STORE_URLS.dcDealFinder is missing from src/main/data.ts');
+  }
+  const match = block[1].match(/chrome:\s*'([^']+)'/);
+  if (!match) {
+    throw new Error('STORE_URLS.dcDealFinder.chrome is empty');
+  }
+  return match[1];
+}
+
 function storeButtons(urls) {
   function button(href, name) {
     return '<a class="store-btn" href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer"><strong>' + escapeHtml(name) + '</strong><small>Open listing</small></a>';
@@ -323,6 +336,69 @@ function main() {
     path.join(buildDir, 'pokemon-deal-finder', 'index.html'),
   ]);
   console.log('Wrote Pokémon Deal Finder HTML for /pokemon-deal-finder and /pokemon-deal-finder/');
+
+  const dcUrl = readDcStoreUrl();
+  const dcTitle = 'DC Deal Finder | LucrumWeb';
+  const dcCanonical = 'https://lucrumweb.com/dc-deal-finder';
+  const dcDescription = 'DC Deal Finder is a used car deal finder for Facebook Marketplace and OfferUp, with a profit meter, dealer blocking, and seller risk. It also checks vehicles, phones, computers, and electronics.';
+  const dcButton = '<a class="store-btn" href="' + escapeHtml(dcUrl) + '" target="_blank" rel="noopener noreferrer"><strong>Chrome Web Store</strong><small>Open listing</small></a>';
+  const dcMarkup = [
+    '<div class="page-hero">',
+    '<div class="wrap">',
+    '<p class="eyebrow">Used car deal finder</p>',
+    '<h1 id="product-title">DC Deal Finder</h1>',
+    '<p class="policy-sub">On Facebook Marketplace and OfferUp, check a used car with a profit meter, dealer blocking, and seller risk. The same check covers vehicles, phones, computers, and electronics.</p>',
+    '<div class="store-row">' + dcButton + '</div>',
+    '<p class="policy-line">The Chrome Web Store listing offers in-app purchases. Pricing is on the store page.</p>',
+    '<img src="/products/dc-deal-finder.jpg" alt="DC Deal Finder icon." width="128" height="128" />',
+    '</div>',
+    '</div>',
+    '<div class="page">',
+    '<div class="wrap prose">',
+    '<h2>What the listing includes</h2>',
+    '<ul>',
+    '<li>Profit meter on the Facebook Marketplace or OfferUp listing.</li>',
+    '<li>Dealer blocking.</li>',
+    '<li>Seller risk.</li>',
+    '</ul>',
+    '<p>Vehicles, phones, computers, and electronics. <a href="' + escapeHtml(dcUrl) + '" target="_blank" rel="noopener noreferrer">Open the Chrome Web Store listing</a>.</p>',
+    '</div>',
+    '</div>',
+  ].join('');
+  const dcHtml = documentFrom(shell, {
+    title: dcTitle,
+    description: dcDescription,
+    canonical: dcCanonical,
+  }, dcMarkup);
+  const dcRequired = [
+    '<title>' + dcTitle + '</title>',
+    '<link rel="canonical" href="' + dcCanonical + '"',
+    '<meta property="og:url" content="' + dcCanonical + '"',
+    dcUrl,
+    'target="_blank"',
+    'rel="noopener noreferrer"',
+    'Chrome Web Store',
+    'DC Deal Finder',
+    'Used car deal finder',
+    'Facebook Marketplace',
+    'OfferUp',
+    'profit meter',
+    'dealer blocking',
+    'seller risk',
+    'phones, computers, and electronics',
+    '/products/dc-deal-finder.jpg',
+    'in-app purchases',
+  ];
+  dcRequired.forEach((phrase) => {
+    if (dcHtml.indexOf(phrase) === -1) {
+      throw new Error('DC Deal Finder HTML is missing: ' + phrase);
+    }
+  });
+  writePages(dcHtml, [
+    path.join(buildDir, 'dc-deal-finder.html'),
+    path.join(buildDir, 'dc-deal-finder', 'index.html'),
+  ]);
+  console.log('Wrote DC Deal Finder HTML for /dc-deal-finder and /dc-deal-finder/');
 }
 
 main();
