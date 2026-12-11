@@ -1,8 +1,11 @@
 /**
  * CloudFront in front of S3 serves only real object keys.
- * A trailing slash is rewritten to index.html (privacy/ -> privacy/index.html).
- * The extensionless key cannot live next to the privacy/ directory on disk,
- * so the deploy copies privacy.html onto that key with an HTML content type.
+ * A trailing slash is rewritten to index.html
+ * (pokemon-deal-finder/ -> pokemon-deal-finder/index.html,
+ * privacy/ -> privacy/index.html).
+ * An extensionless key cannot live next to a same-named directory on disk,
+ * so the deploy copies pokemon-deal-finder.html and privacy.html onto those
+ * keys with an HTML content type.
  */
 const fs = require('fs');
 const path = require('path');
@@ -13,8 +16,11 @@ const policy = require('../src/main/pages/pokemon/privacyPolicy.json');
 
 const EMAIL = 'drew@lucrumweb.com';
 const PUBLISHED = 'lucrumweb.com/pokemon-deal-finder/privacy';
-const CANONICAL = 'https://lucrumweb.com/pokemon-deal-finder/privacy';
-const TITLE = 'Privacy policy | Pokémon Deal Finder';
+const PRIVACY_CANONICAL = 'https://lucrumweb.com/pokemon-deal-finder/privacy';
+const PRIVACY_TITLE = 'Privacy policy | Pokémon Deal Finder';
+const PRODUCT_CANONICAL = 'https://lucrumweb.com/pokemon-deal-finder';
+const PRODUCT_TITLE = 'Pokémon Deal Finder | LucrumWeb';
+const PRODUCT_DESCRIPTION = 'Pokémon Deal Finder shows estimated value, profit after eBay fees and shipping, and a deal score on Pokémon TCG listings. Free, Basic, and Premium plans for Chrome and Firefox. New installs include a 7-day Premium trial.';
 const PHONE_DISPLAY = '+1 909-358-5018';
 const PHONE_TEL = '+19093585018';
 
@@ -159,21 +165,87 @@ function siteMarkup(main) {
   ].join('');
 }
 
-function rewriteHead(html) {
-  const description = escapeHtml(policy.intro);
+function rewriteHead(html, meta) {
+  const title = escapeHtml(meta.title);
+  const description = escapeHtml(meta.description);
   return html
-    .replace(/<title>[^<]*<\/title>/, '<title>' + escapeHtml(TITLE) + '</title>')
+    .replace(/<title>[^<]*<\/title>/, '<title>' + title + '</title>')
     .replace(/<meta name="description" content="[^"]*"/, '<meta name="description" content="' + description + '"')
-    .replace(/<link rel="canonical" href="[^"]*"/, '<link rel="canonical" href="' + CANONICAL + '"')
-    .replace(/<meta property="og:title" content="[^"]*"/, '<meta property="og:title" content="' + escapeHtml(TITLE) + '"')
+    .replace(/<link rel="canonical" href="[^"]*"/, '<link rel="canonical" href="' + meta.canonical + '"')
+    .replace(/<meta property="og:title" content="[^"]*"/, '<meta property="og:title" content="' + title + '"')
     .replace(/<meta property="og:description" content="[^"]*"/, '<meta property="og:description" content="' + description + '"')
-    .replace(/<meta property="og:url" content="[^"]*"/, '<meta property="og:url" content="' + CANONICAL + '"')
-    .replace(/<meta name="twitter:title" content="[^"]*"/, '<meta name="twitter:title" content="' + escapeHtml(TITLE) + '"')
+    .replace(/<meta property="og:url" content="[^"]*"/, '<meta property="og:url" content="' + meta.canonical + '"')
+    .replace(/<meta name="twitter:title" content="[^"]*"/, '<meta name="twitter:title" content="' + title + '"')
     .replace(/<meta name="twitter:description" content="[^"]*"/, '<meta name="twitter:description" content="' + description + '"')
     .replace(
       '</head>',
       '<noscript><style>.nav-desktop{display:flex!important;flex-wrap:wrap}.nav-toggle{display:none!important}</style></noscript></head>'
     );
+}
+
+function readStoreUrls() {
+  const source = fs.readFileSync(path.join(root, 'src/main/data.ts'), 'utf8');
+  const block = source.match(/pokemonDealFinder:\s*\{([\s\S]*?)\n {2}\}/);
+  if (!block) {
+    throw new Error('STORE_URLS.pokemonDealFinder is missing from src/main/data.ts');
+  }
+  function pick(key) {
+    const match = block[1].match(new RegExp(key + ":\\s*'([^']+)'"));
+    if (!match) {
+      throw new Error('STORE_URLS.pokemonDealFinder.' + key + ' is empty');
+    }
+    return match[1];
+  }
+  return { chrome: pick('chrome'), firefox: pick('firefox') };
+}
+
+function storeButtons(urls) {
+  function button(href, name) {
+    return '<a class="store-btn" href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer"><strong>' + escapeHtml(name) + '</strong><small>Open listing</small></a>';
+  }
+  return '<div class="store-row">' + button(urls.chrome, 'Chrome Web Store') + button(urls.firefox, 'Firefox Add-ons') + '</div>';
+}
+
+function productMarkup(urls) {
+  return [
+    '<div class="page-hero">',
+    '<div class="wrap">',
+    '<p class="eyebrow">Browser extension</p>',
+    '<h1 id="product-title">Pokémon Deal Finder</h1>',
+    '<p class="policy-sub">On eBay Pokémon TCG listings, see the estimated market value, the profit after fees and shipping, and a deal score before you decide.</p>',
+    storeButtons(urls),
+    '<p class="policy-line">Available on the Chrome Web Store and Firefox Add-ons. A new install includes 7 days of Premium.</p>',
+    '</div>',
+    '</div>',
+    '<div class="page">',
+    '<div class="wrap prose">',
+    '<h2>The numbers, on the listing.</h2>',
+    '<ul>',
+    '<li>Estimated value, profit after the eBay fee and shipping you set, and a deal score.</li>',
+    '<li>Free is 5 card checks a day. Basic is $6.99 a month. Premium is $12.99 a month and adds deal alerts.</li>',
+    '</ul>',
+    '<p>Alert email is sent from <a href="mailto:alerts@lucrumweb.com">alerts@lucrumweb.com</a> only if you opt in. <a href="/pokemon-deal-finder/privacy">Read the privacy policy</a>.</p>',
+    storeButtons(urls),
+    '</div>',
+    '</div>',
+  ].join('');
+}
+
+function documentFrom(shell, meta, mainInner) {
+  let html = rewriteHead(shell, meta);
+  html = html.replace(/<noscript>You need to enable JavaScript to run this app\.<\/noscript>/, '');
+  const rootMarkup = /<div id="root">\s*<\/div>/;
+  if (!rootMarkup.test(html)) {
+    throw new Error('Could not find an empty #root in build/index.html');
+  }
+  return html.replace(rootMarkup, '<div id="root">' + siteMarkup(mainInner) + '</div>');
+}
+
+function writePages(html, targets) {
+  targets.forEach((target) => {
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, html);
+  });
 }
 
 function main() {
@@ -182,17 +254,15 @@ function main() {
     throw new Error('build/index.html is missing. Run react-scripts build first.');
   }
 
-  let html = fs.readFileSync(indexPath, 'utf8');
-  html = rewriteHead(html);
-  html = html.replace(/<noscript>You need to enable JavaScript to run this app\.<\/noscript>/, '');
+  const shell = fs.readFileSync(indexPath, 'utf8');
+  const urls = readStoreUrls();
+  const privacyHtml = documentFrom(shell, {
+    title: PRIVACY_TITLE,
+    description: policy.intro,
+    canonical: PRIVACY_CANONICAL,
+  }, policyMarkup());
 
-  const root = /<div id="root">\s*<\/div>/;
-  if (!root.test(html)) {
-    throw new Error('Could not find an empty #root in build/index.html');
-  }
-  html = html.replace(root, '<div id="root">' + siteMarkup(policyMarkup()) + '</div>');
-
-  const required = [
+  const privacyRequired = [
     'Privacy policy',
     'Pokémon Deal Finder',
     'Operator: LucrumWeb',
@@ -210,21 +280,49 @@ function main() {
     'ExtensionPay',
     '7-day Premium trial',
   ];
-  required.forEach((phrase) => {
-    if (html.indexOf(phrase) === -1) {
+  privacyRequired.forEach((phrase) => {
+    if (privacyHtml.indexOf(phrase) === -1) {
       throw new Error('Privacy HTML is missing: ' + phrase);
     }
   });
 
-  const targets = [
+  writePages(privacyHtml, [
     path.join(buildDir, 'pokemon-deal-finder', 'privacy.html'),
     path.join(buildDir, 'pokemon-deal-finder', 'privacy', 'index.html'),
-  ];
-  targets.forEach((target) => {
-    fs.mkdirSync(path.dirname(target), { recursive: true });
-    fs.writeFileSync(target, html);
-  });
+  ]);
   console.log('Wrote Pokémon Deal Finder privacy HTML for /privacy.html and /privacy/');
+
+  const productHtml = documentFrom(shell, {
+    title: PRODUCT_TITLE,
+    description: PRODUCT_DESCRIPTION,
+    canonical: PRODUCT_CANONICAL,
+  }, productMarkup(urls));
+
+  const productRequired = [
+    '<title>' + PRODUCT_TITLE + '</title>',
+    '<link rel="canonical" href="' + PRODUCT_CANONICAL + '"',
+    '<meta property="og:url" content="' + PRODUCT_CANONICAL + '"',
+    urls.chrome,
+    urls.firefox,
+    'target="_blank"',
+    'rel="noopener noreferrer"',
+    'Chrome Web Store',
+    'Firefox Add-ons',
+    'href="/pokemon-deal-finder/privacy"',
+    '$6.99',
+    '$12.99',
+  ];
+  productRequired.forEach((phrase) => {
+    if (productHtml.indexOf(phrase) === -1) {
+      throw new Error('Product HTML is missing: ' + phrase);
+    }
+  });
+
+  writePages(productHtml, [
+    path.join(buildDir, 'pokemon-deal-finder.html'),
+    path.join(buildDir, 'pokemon-deal-finder', 'index.html'),
+  ]);
+  console.log('Wrote Pokémon Deal Finder HTML for /pokemon-deal-finder and /pokemon-deal-finder/');
 }
 
 main();

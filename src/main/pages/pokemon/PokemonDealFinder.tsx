@@ -29,6 +29,7 @@ const jsonLd = {
   name: 'Pokémon Deal Finder',
   applicationCategory: 'BrowserApplication',
   operatingSystem: 'Chrome, Firefox',
+  url: `${SITE.url}/pokemon-deal-finder`,
   description,
   offers: pokemonPlans.map((plan) => ({
     '@type': 'Offer',
@@ -36,7 +37,7 @@ const jsonLd = {
     price: plan.amount,
     priceCurrency: 'USD',
     description: plan.note,
-    availability: 'https://schema.org/PreOrder',
+    availability: 'https://schema.org/InStock',
   })),
   publisher: {
     '@type': 'Organization',
@@ -79,7 +80,7 @@ const PokemonDealFinder = () => {
                 <StoreLink href={stores.chrome} name="Chrome Web Store" />
                 <StoreLink href={stores.firefox} name="Firefox Add-ons" />
               </div>
-              <p className="fine" style={{ color: '#d5e8f2' }}>Chrome and Firefox listings are not public yet.</p>
+              <p className="fine" style={{ color: '#d5e8f2' }}>Available on the Chrome Web Store and Firefox Add-ons.</p>
             </div>
             <figure className="glass-frame">
               <img

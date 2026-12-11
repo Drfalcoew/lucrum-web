@@ -1,8 +1,8 @@
 /**
  * Editable site copy and product config.
  *
- * Store listings are not live yet. Paste a full URL into STORE_URLS to turn
- * that button into a real store link. An empty string stays on "Coming soon".
+ * Pokémon Deal Finder buttons read STORE_URLS. An empty string stays on
+ * "Coming soon".
  *
  * Car Deal Finder's name and summary are the working copy. Change them here.
  */
@@ -22,8 +22,8 @@ export const SITE = {
 
 export const STORE_URLS = {
   pokemonDealFinder: {
-    chrome: '',
-    firefox: '',
+    chrome: 'https://chromewebstore.google.com/detail/efpgagbihlklfjdapcnomcnnmgcdjjbd',
+    firefox: 'https://addons.mozilla.org/en-US/firefox/addon/pokemon-deal-finder-ebay/',
   },
 } as const;
 
@@ -196,7 +196,7 @@ export const pokemonFaqs = [
   },
   {
     q: 'Which browsers are supported?',
-    a: 'Chrome and Firefox. The store listings are not public yet. The buttons on this page stay on “Coming soon” until those URLs are added.',
+    a: 'Chrome and Firefox. The buttons on this page open the Chrome Web Store and Firefox Add-ons listings.',
   },
   {
     q: 'What does each plan include?',
@@ -208,7 +208,7 @@ export const pokemonFaqs = [
   },
   {
     q: 'How do I cancel?',
-    a: 'Email drew@lucrumweb.com from the address on the plan and ask to cancel. Alert emails stop once alerts are off or the Premium plan ends. When the store listing is live, you can also cancel a store subscription from that store’s subscription page.',
+    a: 'Email drew@lucrumweb.com from the address on the plan and ask to cancel. Alert emails stop once alerts are off or the Premium plan ends. You can also cancel a store subscription from the Chrome Web Store or Firefox Add-ons subscription page.',
   },
 ] as const;
 

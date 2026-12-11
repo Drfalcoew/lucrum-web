@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
-import { catalog, productImages } from '../../data';
+import { catalog, productImages, STORE_URLS } from '../../data';
 import StudioBall from '../StudioBall';
 
 const Products = () => (
@@ -49,9 +49,20 @@ const Products = () => (
             </article>
           );
           if (item.id === 'pokemon-deal-finder') {
+            const stores = [
+              { href: STORE_URLS.pokemonDealFinder.chrome, name: 'Chrome Web Store' },
+              { href: STORE_URLS.pokemonDealFinder.firefox, name: 'Firefox Add-ons' },
+            ];
             return (
               <div key={item.id} className="product-stack">
                 {card}
+                <div className="product-stores">
+                  {stores.filter((store) => store.href).map((store) => (
+                    <a key={store.name} href={store.href} target="_blank" rel="noopener noreferrer">
+                      {store.name}
+                    </a>
+                  ))}
+                </div>
                 <Link className="product-privacy" to="/pokemon-deal-finder/privacy">
                   Privacy policy
                 </Link>

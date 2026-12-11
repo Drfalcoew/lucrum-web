@@ -442,15 +442,24 @@ body {
   min-height: 100%;
 }
 .product-stack .product-card { flex: 1; }
+.product-stores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  margin: 0 0.2rem;
+}
+.product-stores a,
 .product-privacy {
   align-self: flex-start;
-  margin: 0 0.2rem;
+  margin: 0;
   font-size: 0.86rem;
   font-weight: 600;
   color: #d5e8f2;
   text-decoration: underline;
   text-underline-offset: 0.22em;
 }
+.product-privacy { margin: 0 0.2rem; }
+.product-stores a:hover,
 .product-privacy:hover { color: #f4fbff; }
 .studio-ball {
   width: 64px;

@@ -30,6 +30,9 @@ const MarketingSite = () => (
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/pokemon-deal-finder" element={<PokemonDealFinder />} />
+        <Route path="/pokemon-deal-finder/" element={<PokemonDealFinder />} />
+        <Route path="/pokemon-deal-finder.html" element={<PokemonDealFinder />} />
+        <Route path="/pokemon-deal-finder/index.html" element={<PokemonDealFinder />} />
         <Route path="/pokemon-deal-finder/privacy" element={<PokemonPrivacy />} />
         <Route path="/pokemon-deal-finder/privacy/" element={<PokemonPrivacy />} />
         <Route path="/pokemon-deal-finder/privacy.html" element={<PokemonPrivacy />} />

@@ -24,7 +24,11 @@ const Header = () => {
   const { pathname, hash } = useLocation();
   const scrolled = useScrolled();
   const [open, setOpen] = useState(false);
-  const cinematic = pathname === '/' || pathname === '/pokemon-deal-finder';
+  const dealFinder = pathname === '/pokemon-deal-finder'
+    || pathname === '/pokemon-deal-finder/'
+    || pathname === '/pokemon-deal-finder.html'
+    || pathname === '/pokemon-deal-finder/index.html';
+  const cinematic = pathname === '/' || dealFinder;
   const overlay = cinematic && !scrolled && !open;
 
   useEffect(() => {
@@ -44,7 +48,7 @@ const Header = () => {
     if (label === 'Home') return pathname === '/' && hash === '';
     if (label === 'Services') return hash === '#services';
     if (label === 'Products') {
-      return hash === '#products' || pathname === '/pokemon-deal-finder' || pathname.startsWith('/pokemon-deal-finder/');
+      return hash === '#products' || dealFinder || pathname.startsWith('/pokemon-deal-finder/');
     }
     if (label === 'Packages') return pathname === '/getstarted';
     if (label === 'About') return pathname === '/about';
