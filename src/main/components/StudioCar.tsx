@@ -23,20 +23,20 @@ const StudioCar = () => (
       strokeWidth="2.8"
       strokeLinejoin="round"
       strokeLinecap="round"
-      d="M12 72 L12 54 C14 48 24 44 40 42 L54 40 C70 36 80 28 92 20 L118 14 L146 15 C156 16 164 22 172 32 L184 44 C192 50 196 58 192 66 C190 71 182 72 176 72 Z"
+      d="M192 72 L192 54 C190 48 180 44 164 42 L150 40 C134 36 124 28 112 20 L86 14 L58 15 C48 16 40 22 32 32 L20 44 C12 50 8 58 12 66 C14 71 22 72 28 72 Z"
     />
-    <path d="M36 44 C78 30 120 26 168 40" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" opacity="0.8" />
+    <path d="M168 44 C126 30 84 26 36 40" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" opacity="0.8" />
     <path
       fill="url(#sc-glass)"
       stroke="#16303c"
       strokeWidth="2.2"
       strokeLinejoin="round"
-      d="M90 30 L116 21 L138 22 L158 36 L110 43 L86 36 Z"
+      d="M114 30 L88 21 L66 22 L46 36 L94 43 L118 36 Z"
     />
-    <path d="M98 26 L126 21 L116 34 L92 36 Z" fill="#f7fcff" opacity="0.55" />
-    <path d="M122 24 L114 40" stroke="#16303c" strokeWidth="2" strokeLinecap="round" />
-    <path d="M140 24 L152 33" stroke="#f4f7f8" strokeWidth="1.7" strokeLinecap="round" opacity="0.8" />
-    <path d="M158 36 h9 l2 4 h-10 Z" fill="#eef6fa" stroke="#16303c" strokeWidth="1.5" strokeLinejoin="round" />
+    <path d="M106 26 L78 21 L88 34 L112 36 Z" fill="#f7fcff" opacity="0.55" />
+    <path d="M82 24 L90 40" stroke="#16303c" strokeWidth="2" strokeLinecap="round" />
+    <path d="M64 24 L52 33" stroke="#f4f7f8" strokeWidth="1.7" strokeLinecap="round" opacity="0.8" />
+    <path d="M118 36 h9 l2 4 h-10 Z" fill="#eef6fa" stroke="#16303c" strokeWidth="1.5" strokeLinejoin="round" />
     <path d="M176 48 h12 l1 6 h-14 Z" fill="#f6e2a8" stroke="#16303c" strokeWidth="1.5" strokeLinejoin="round" />
     <path d="M16 46 h12 v7 H18 Z" fill="#c43737" stroke="#16303c" strokeWidth="1.5" strokeLinejoin="round" />
     <g className="car-wheel">
