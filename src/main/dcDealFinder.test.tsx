@@ -30,10 +30,10 @@ test('DC Deal Finder page links to the Chrome Web Store and does not invent pric
   expect(screen.getByText('Profit meter')).toBeTruthy();
   expect(screen.getByText('Dealer blocking')).toBeTruthy();
   expect(screen.getByText('Seller risk')).toBeTruthy();
-  expect(screen.getByRole('img', { name: 'DC Deal Finder icon.' }).getAttribute('src')).toBe('/products/dc-deal-finder.jpg');
-  const car = document.querySelector('.hero-panel .studio-car');
-  expect(car).toBeTruthy();
-  expect(car?.querySelector('g')?.getAttribute('transform')).toBe('translate(92 0) scale(-1 1)');
+  expect(screen.getByRole('img', { name: 'DC Deal Finder promo with a sports coupe and a profit meter for Marketplace and OfferUp.' }).getAttribute('src')).toBe('/products/dc-deal-finder.png');
+  expect(screen.getByText('Profit meter, dealer blocking, and seller risk on Marketplace and OfferUp.')).toBeTruthy();
+  expect(screen.queryByText('Icon from the Chrome Web Store listing.')).toBeNull();
+  expect(document.querySelector('.hero-panel .studio-car')).toBeTruthy();
   expectStoreLink(screen.getByRole('link', { name: /Chrome Web Store/i }), CHROME);
   expect(screen.queryByText(/\$/)).toBeNull();
   expect(screen.queryByText(/rating/i)).toBeNull();
@@ -55,4 +55,5 @@ test('homepage card links to the DC Deal Finder page and the store listing', () 
   expect(screen.queryByText('Car Deal Finder')).toBeNull();
   expect(document.querySelector('.product-card .studio-car')).toBeTruthy();
   expect(document.querySelector('.product-card .car-lane')).toBeTruthy();
+  expect(screen.getByRole('img', { name: /sports coupe and a profit meter/i }).getAttribute('src')).toBe('/products/dc-deal-finder.png');
 });

@@ -30,7 +30,7 @@ const jsonLd = {
   operatingSystem: 'Chrome',
   url: `${SITE.url}/dc-deal-finder`,
   downloadUrl: STORE,
-  image: `${SITE.url}${productImages.dcIcon.src}`,
+  image: `${SITE.url}${productImages.dcPromo.src}`,
   description,
   publisher: {
     '@type': 'Organization',
@@ -81,12 +81,12 @@ const DcDealFinder = () => {
           <div className="dc-hero-side">
             <figure className="glass-frame product-shot dc-mark">
               <img
-                src={productImages.dcIcon.src}
-                alt="DC Deal Finder icon."
-                width={productImages.dcIcon.width}
-                height={productImages.dcIcon.height}
+                src={productImages.dcPromo.src}
+                alt="DC Deal Finder promo with a sports coupe and a profit meter for Marketplace and OfferUp."
+                width={productImages.dcPromo.width}
+                height={productImages.dcPromo.height}
               />
-              <figcaption>Icon from the Chrome Web Store listing.</figcaption>
+              <figcaption>Profit meter, dealer blocking, and seller risk on Marketplace and OfferUp.</figcaption>
             </figure>
             <ul className="dc-points">
               {points.map((point) => (

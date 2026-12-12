@@ -235,5 +235,5 @@ export const productImages = {
   settings: { src: '/products/settings.webp', width: 840, height: 954 },
   plans: { src: '/products/plans.webp', width: 1280, height: 800 },
   promo: { src: '/products/promo.webp', width: 440, height: 280 },
-  dcIcon: { src: '/products/dc-deal-finder.jpg', width: 128, height: 128 },
+  dcPromo: { src: '/products/dc-deal-finder.png', width: 880, height: 560 },
 } as const;

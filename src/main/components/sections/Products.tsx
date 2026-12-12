@@ -28,13 +28,13 @@ function ProductVisual({ item }: { item: CatalogCard }) {
         <div className="car-lane">
           <StudioCar />
         </div>
-        <figure className="glass-frame product-icon-frame">
+        <figure className="glass-frame">
           <img
-            className="product-icon"
-            src={productImages.dcIcon.src}
-            alt="DC Deal Finder icon."
-            width={productImages.dcIcon.width}
-            height={productImages.dcIcon.height}
+            className="product-promo"
+            src={productImages.dcPromo.src}
+            alt="DC Deal Finder promo with a sports coupe and a profit meter for Marketplace and OfferUp."
+            width={productImages.dcPromo.width}
+            height={productImages.dcPromo.height}
             loading="lazy"
           />
         </figure>
