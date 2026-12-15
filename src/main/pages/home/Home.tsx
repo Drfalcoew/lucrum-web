@@ -1,20 +1,17 @@
 import Hero from '../../components/hero/Hero';
-import Services from '../../components/sections/Services';
 import Products from '../../components/sections/Products';
 import About from '../../components/sections/About';
 import { usePageMeta } from '../../usePageMeta';
 
+const HOME_TITLE = 'LucrumWeb | Browser extensions and deal-finding tools';
+const HOME_DESCRIPTION = 'LucrumWeb makes practical browser extensions and deal-finding tools, including Pokémon Deal Finder and DC Deal Finder.';
+
 const Home = () => {
-  usePageMeta(
-    'LucrumWeb | Advertising, marketing, and browser tools',
-    'LucrumWeb is a California advertising and marketing firm. We build websites, produce video, and ship browser tools, including Pokémon Deal Finder and DC Deal Finder.',
-    '/',
-  );
+  usePageMeta(HOME_TITLE, HOME_DESCRIPTION, '/');
 
   return (
     <>
       <Hero />
-      <Services />
       <Products />
       <About />
     </>

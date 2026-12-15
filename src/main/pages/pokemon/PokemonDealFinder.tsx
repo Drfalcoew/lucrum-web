@@ -4,23 +4,21 @@ import { usePageMeta } from '../../usePageMeta';
 import { useEffect } from 'react';
 import StudioBall from '../../components/StudioBall';
 
-const description = 'Pokémon Deal Finder shows estimated value, profit after eBay fees and shipping, and a deal score on Pokémon TCG listings. Free, Basic, and Premium plans for Chrome and Firefox. New installs include a 7-day Premium trial.';
+const description = 'Pokémon Deal Finder shows estimated value, profit after eBay fees and shipping, and a deal score on Pokémon TCG listings. Free, Basic, and Premium plans. Chrome is available now. New installs include a 7-day Premium trial.';
 
-function StoreLink({ href, name }: { href: string; name: string }) {
-  if (!href) {
-    return (
-      <span className="store-btn is-soon" aria-disabled="true">
-        <strong>{name}</strong>
-        <small>Coming soon</small>
-      </span>
-    );
-  }
+const CHROME = STORE_URLS.pokemonDealFinder.chrome;
+
+function ChromeInstall() {
   return (
-    <a className="store-btn" href={href} target="_blank" rel="noopener noreferrer">
-      <strong>{name}</strong>
-      <small>Open listing</small>
+    <a className="store-btn is-primary" href={CHROME} target="_blank" rel="noopener noreferrer">
+      <strong>Add to Chrome — Free</strong>
+      <small>Chrome Web Store · Open listing</small>
     </a>
   );
+}
+
+function FirefoxPending() {
+  return <span className="store-pending">Firefox Add-ons · Pending review</span>;
 }
 
 const jsonLd = {
@@ -28,7 +26,7 @@ const jsonLd = {
   '@type': 'SoftwareApplication',
   name: 'Pokémon Deal Finder',
   applicationCategory: 'BrowserApplication',
-  operatingSystem: 'Chrome, Firefox',
+  operatingSystem: 'Chrome',
   url: `${SITE.url}/pokemon-deal-finder`,
   description,
   offers: pokemonPlans.map((plan) => ({
@@ -58,8 +56,6 @@ const PokemonDealFinder = () => {
     return () => script.remove();
   }, []);
 
-  const stores = STORE_URLS.pokemonDealFinder;
-
   return (
     <>
       <section className="hero product-hero" aria-labelledby="product-title">
@@ -68,7 +64,7 @@ const PokemonDealFinder = () => {
           <div className="hero-scrim" />
         </div>
         <div className="hero-copy">
-          <div className="split">
+          <div className="product-hero-layout">
             <div className="hero-panel">
               <StudioBall />
               <p className="eyebrow">Browser extension</p>
@@ -77,12 +73,12 @@ const PokemonDealFinder = () => {
                 On eBay Pokémon TCG listings, see the estimated market value, the profit after fees and shipping, and a deal score before you decide.
               </p>
               <div className="store-row">
-                <StoreLink href={stores.chrome} name="Chrome Web Store" />
-                <StoreLink href={stores.firefox} name="Firefox Add-ons" />
+                <ChromeInstall />
+                <FirefoxPending />
               </div>
-              <p className="fine">Available on the Chrome Web Store and Firefox Add-ons.</p>
+              <p className="fine">Chrome is available now. The Firefox Add-ons listing is pending review.</p>
             </div>
-            <figure className="glass-frame product-shot">
+            <figure className="glass-frame product-shot product-hero-shot">
               <img
                 src={productImages.panel.src}
                 alt="eBay listing for a Charizard card with the Pokémon Deal Finder panel showing a 96 steal score, fees, net profit, and a PSA grade curve."
@@ -128,7 +124,7 @@ const PokemonDealFinder = () => {
               />
               <figcaption>Badges on search results as you scroll.</figcaption>
             </figure>
-            <figure className="glass-frame product-shot">
+            <figure className="glass-frame product-shot shot-settings">
               <img
                 src={productImages.settings.src}
                 alt="Extension settings for eBay fee percent, shipping cost, target return, and minimum profit."
@@ -157,7 +153,6 @@ const PokemonDealFinder = () => {
                 <ul>
                   {plan.features.map((feature) => <li key={feature}>{feature}</li>)}
                 </ul>
-                <Link className="btn btn-deep" to="/contact?topic=Pok%C3%A9mon%20Deal%20Finder">Ask about {plan.name}</Link>
               </article>
             ))}
           </div>
@@ -187,10 +182,21 @@ const PokemonDealFinder = () => {
             Alert email is sent from <a href={`mailto:${SITE.alertsEmail}`}>{SITE.alertsEmail}</a> only if you opt in.
             {' '}<Link to="/pokemon-deal-finder/privacy">Read the privacy policy</Link>.
           </p>
+        </div>
+      </section>
+
+      <section className="install-band" aria-labelledby="install-heading">
+        <div className="wrap install-cta">
+          <p className="eyebrow">Install</p>
+          <h2 id="install-heading">Add Pokémon Deal Finder to Chrome.</h2>
+          <p className="install-lede">Free to install. A new install includes 7 days of Premium.</p>
           <div className="store-row">
-            <StoreLink href={stores.chrome} name="Chrome Web Store" />
-            <StoreLink href={stores.firefox} name="Firefox Add-ons" />
+            <ChromeInstall />
+            <FirefoxPending />
           </div>
+          <p className="install-support">
+            Support <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          </p>
         </div>
       </section>
     </>

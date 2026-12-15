@@ -9,14 +9,14 @@ const ContactPage = () => {
   const [note, setNote] = useState('');
 
   usePageMeta(
-    'Contact LucrumWeb',
-    'Email drew@lucrumweb.com or call +1 909-358-5018. Messages open in your email app and are not stored on this website.',
+    'Support | LucrumWeb',
+    'Email drew@lucrumweb.com with a question about a LucrumWeb extension. The form opens your email app and is not stored on this website.',
     '/contact',
   );
 
   const starter = useMemo(() => {
     if (!topic) return '';
-    return `I'd like to talk about ${topic}.`;
+    return `Question about ${topic}.`;
   }, [topic]);
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -26,7 +26,7 @@ const ContactPage = () => {
     const email = String(data.get('email') || '').trim();
     const phone = String(data.get('phone') || '').trim();
     const message = String(data.get('message') || '').trim();
-    const subject = topic ? `LucrumWeb inquiry: ${topic}` : 'LucrumWeb project inquiry';
+    const subject = topic ? `LucrumWeb: ${topic}` : 'LucrumWeb support';
     const body = [
       `Name: ${name}`,
       `Email: ${email}`,
@@ -43,20 +43,20 @@ const ContactPage = () => {
     <>
       <div className="page-hero">
         <div className="wrap">
-          <p className="eyebrow">Contact</p>
-          <h1>Write to the studio.</h1>
-          <p>Email or call. The form opens your own email app. This site does not store the message.</p>
+          <p className="eyebrow">Support</p>
+          <h1>Questions about an extension.</h1>
+          <p>Email {SITE.email}. The form opens your email app. This site does not store the message.</p>
         </div>
       </div>
       <div className="page">
         <div className="wrap split">
           <div>
             <div className="call-card">
-              <h2>Studio</h2>
-              <p className="lede">LucrumWeb answers these.</p>
+              <h2>Email</h2>
+              <p className="lede">LucrumWeb reads {SITE.email}.</p>
               <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
               <div className="stack">
-                <a className="btn btn-deep" href={`mailto:${SITE.email}`}>Email the studio</a>
+                <a className="btn btn-deep" href={`mailto:${SITE.email}`}>Email {SITE.email}</a>
                 <a className="btn btn-line" href={`tel:${SITE.phoneTel}`}>Call {SITE.phoneDisplay}</a>
               </div>
               <div className="social-row">

@@ -22,7 +22,7 @@ const Privacy = () => {
         <div className="wrap prose">
           <h2>This website</h2>
           <p>
-            If you email the studio, we receive whatever you include: your name, email address, phone number, and the message. We use that to reply and to do the work you asked about.
+            If you email LucrumWeb, we receive whatever you include: your name, email address, phone number, and the message. We use that to reply.
           </p>
           <p>
             The contact form on this site opens your email app. It does not store the message on lucrumweb.com. This website does not use third-party advertising or analytics.

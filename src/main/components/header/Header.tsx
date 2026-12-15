@@ -3,9 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 
 const links = [
   { to: '/', label: 'Home', end: true },
-  { to: '/#services', label: 'Services' },
   { to: '/#products', label: 'Products' },
-  { to: '/getstarted', label: 'Packages' },
   { to: '/about', label: 'About' },
 ];
 
@@ -50,7 +48,6 @@ const Header = () => {
 
   const active = (label: string) => {
     if (label === 'Home') return pathname === '/' && hash === '';
-    if (label === 'Services') return hash === '#services';
     if (label === 'Products') {
       return hash === '#products'
         || pokemonPage
@@ -58,7 +55,6 @@ const Header = () => {
         || pathname.startsWith('/pokemon-deal-finder/')
         || pathname.startsWith('/dc-deal-finder/');
     }
-    if (label === 'Packages') return pathname === '/getstarted';
     if (label === 'About') return pathname === '/about';
     return false;
   };

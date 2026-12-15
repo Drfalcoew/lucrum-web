@@ -9,15 +9,15 @@ const Footer = () => {
         <p>© {year} LucrumWeb</p>
         <nav className="footer-links" aria-label="Footer">
           <Link to="/">Home</Link>
-          <Link to="/#services">Services</Link>
           <Link to="/#products">Products</Link>
-          <Link to="/getstarted">Packages</Link>
           <Link to="/about">About</Link>
           <Link to="/contact">Contact</Link>
           <Link to="/privacy">Privacy</Link>
           <Link to="/pokemon-deal-finder/privacy">Deal Finder privacy</Link>
         </nav>
-        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        <p className="footer-support">
+          Support <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </p>
       </div>
     </footer>
   );

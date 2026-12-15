@@ -3,23 +3,23 @@ import { usePageMeta } from '../../usePageMeta';
 
 const pillars = [
   {
-    title: 'Web design and development',
-    copy: 'Sites that state the offer clearly, load cleanly, and give a visitor one next step.',
+    title: 'Pokémon Deal Finder',
+    copy: 'Estimated value, profit after eBay fees and shipping, and a deal score on Pokémon TCG listings.',
   },
   {
-    title: 'Marketing',
-    copy: 'Video, search, and social pointed the same way, so the site and the campaign agree.',
+    title: 'DC Deal Finder',
+    copy: 'A used car deal finder for Facebook Marketplace and OfferUp, with a profit meter, dealer blocking, and seller risk. It also covers phones, computers, and electronics.',
   },
   {
-    title: 'Browser tools',
-    copy: 'Pokémon Deal Finder checks eBay Pokémon TCG listings. DC Deal Finder is a used car deal finder for Facebook Marketplace and OfferUp, and also covers phones, computers, and electronics.',
+    title: 'More tools',
+    copy: 'Other deal-finding tools are in progress. This site lists them when they are ready to install.',
   },
 ];
 
 const About = () => {
   usePageMeta(
     'About LucrumWeb',
-    'LucrumWeb is a studio for web design and development, marketing, and browser tools, including Pokémon Deal Finder and DC Deal Finder.',
+    'LucrumWeb is an independent maker of practical browser extensions and deal-finding tools, including Pokémon Deal Finder and DC Deal Finder.',
     '/about',
   );
 
@@ -27,15 +27,15 @@ const About = () => {
     <>
       <div className="page-hero">
         <div className="wrap">
-          <p className="eyebrow">The studio</p>
+          <p className="eyebrow">About</p>
           <h1>LucrumWeb</h1>
-          <p>Web design and development, marketing, and the browser tools the studio ships.</p>
+          <p>An independent maker of practical browser extensions and deal-finding tools.</p>
         </div>
       </div>
       <div className="page">
         <div className="wrap">
           <p className="lede">
-            LucrumWeb is a studio. The client work is websites and the marketing around them. Pokémon Deal Finder is the studio's eBay tool for Pokémon TCG. DC Deal Finder, listed with it, is a used car deal finder for Facebook Marketplace and OfferUp.
+            LucrumWeb builds software you install and use. Pokémon Deal Finder checks eBay Pokémon TCG listings. DC Deal Finder checks used cars on Facebook Marketplace and OfferUp, and also phones, computers, and electronics.
           </p>
           <div className="service-grid" style={{ marginTop: '2rem' }}>
             {pillars.map((pillar, index) => (
@@ -47,8 +47,6 @@ const About = () => {
             ))}
           </div>
           <p style={{ marginTop: '2rem' }}>
-            <Link className="text-link" to="/#services">Services</Link>
-            {' · '}
             <Link className="text-link" to="/pokemon-deal-finder">Pokémon Deal Finder</Link>
             {' · '}
             <Link className="text-link" to="/dc-deal-finder">DC Deal Finder</Link>
