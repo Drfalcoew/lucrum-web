@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
-import { CatalogCard, catalog, productImages } from '../../data';
+import { CatalogCard, CatalogStoreLink, catalog, productImages } from '../../data';
 import StudioBall from '../StudioBall';
 import StudioCar from '../StudioCar';
 
@@ -44,14 +44,49 @@ function ProductVisual({ item }: { item: CatalogCard }) {
   return <div className="soon-mark">Coming soon</div>;
 }
 
+function StoreList({ stores }: { stores: readonly CatalogStoreLink[] }) {
+  return (
+    <div className="product-stores">
+      {stores.map((store) => {
+        if (!store.href) return null;
+        if (store.detail) {
+          return (
+            <a
+              key={store.href}
+              className="store-btn is-secondary"
+              href={store.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <strong>{store.name}</strong>
+              <small>{store.detail}</small>
+            </a>
+          );
+        }
+        return (
+          <a
+            key={store.href}
+            className="store-chip"
+            href={store.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {store.name}
+          </a>
+        );
+      })}
+    </div>
+  );
+}
+
 const Products = () => (
   <section className="section band" id="products" aria-labelledby="products-heading">
     <div className="wrap">
       <div className="section-intro">
-        <p className="eyebrow">From the lab</p>
-        <h2 id="products-heading">Tools we ship</h2>
+        <p className="eyebrow">Tools</p>
+        <h2 id="products-heading">Extensions</h2>
         <p className="lede">
-          Browser extensions from the studio. Two are ready to look at. One slot is still open.
+          Practical browser extensions and deal-finding tools. Two are ready to install. More are on the way.
         </p>
       </div>
       <div className="product-grid">
@@ -74,20 +109,12 @@ const Products = () => (
               {inner}
             </article>
           );
-          const stores = (item.stores ?? []).filter((store) => store.href);
+          const stores = item.stores ?? [];
           if (stores.length > 0 || item.privacyHref) {
             return (
               <div key={item.id} className="product-stack">
                 {card}
-                {stores.length > 0 && (
-                  <div className="product-stores">
-                    {stores.map((store) => (
-                      <a key={store.href} href={store.href} target="_blank" rel="noopener noreferrer">
-                        {store.name}
-                      </a>
-                    ))}
-                  </div>
-                )}
+                {stores.length > 0 && <StoreList stores={stores} />}
                 {item.privacyHref && (
                   <Link className="product-privacy" to={item.privacyHref}>
                     Privacy policy

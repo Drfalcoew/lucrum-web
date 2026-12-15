@@ -1,5 +1,3 @@
-import { Link } from 'react-router-dom';
-
 const Hero = () => (
   <section className="hero" aria-labelledby="hero-title">
     <div className="hero-media">
@@ -16,14 +14,13 @@ const Hero = () => (
     </div>
     <div className="hero-copy">
       <div className="hero-panel">
-        <p className="eyebrow">Advertising and marketing</p>
+        <p className="eyebrow">Independent software</p>
         <h1 id="hero-title">LucrumWeb</h1>
         <p className="deck">
-          Web design, marketing, and browser tools from the LucrumWeb studio.
+          Practical browser extensions and deal-finding tools.
         </p>
         <div className="hero-actions">
-          <Link className="btn btn-light" to="/contact">Start a project</Link>
-          <a className="btn btn-ghost" href="#products">See the tools</a>
+          <a className="btn btn-light" href="#products">See the tools</a>
         </div>
       </div>
     </div>

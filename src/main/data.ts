@@ -2,6 +2,7 @@
  * Editable site copy and product config.
  *
  * Store buttons read STORE_URLS. An empty string stays on "Coming soon".
+ * Pokémon Deal Finder's Firefox listing is public (v1.3.8).
  */
 export const SITE = {
   name: 'LucrumWeb',
@@ -28,8 +29,10 @@ export const STORE_URLS = {
 } as const;
 
 export interface CatalogStoreLink {
-  href: string;
+  href?: string;
   name: string;
+  /** Second line on a store button. Present on the Firefox sibling of the Chrome chip. */
+  detail?: string;
 }
 
 export interface CatalogCard {
@@ -55,7 +58,11 @@ export const catalog: CatalogCard[] = [
     privacyHref: '/pokemon-deal-finder/privacy',
     stores: [
       { href: STORE_URLS.pokemonDealFinder.chrome, name: 'Chrome Web Store' },
-      { href: STORE_URLS.pokemonDealFinder.firefox, name: 'Firefox Add-ons' },
+      {
+        href: STORE_URLS.pokemonDealFinder.firefox,
+        name: 'Add to Firefox — Free',
+        detail: 'Firefox Add-ons · Open listing',
+      },
     ],
   },
   {
@@ -77,87 +84,6 @@ export const catalog: CatalogCard[] = [
     status: 'soon',
     kicker: 'In the lab',
   },
-];
-
-export const services = [
-  {
-    title: 'Web Development',
-    description:
-      'Sites shaped around one job: explain what you offer, load quickly, and give a visitor a clear next step.',
-  },
-  {
-    title: 'AI Integration',
-    description:
-      'AI used where it removes busywork: drafts, sorting, and routine replies. Practical, and easy to turn off.',
-  },
-  {
-    title: 'Video Production & Marketing',
-    description:
-      'Video planned and cut for the feeds and pages where your customers already spend time.',
-  },
-  {
-    title: 'Enhanced Online Presence',
-    description:
-      'Search, social, and the site telling the same story, so people can find you and tell what you do.',
-  },
-  {
-    title: 'Exceptional Customer Support',
-    description:
-      'You talk to the people doing the work. Updates say what changed and what happens next.',
-  },
-  {
-    title: 'Budget-Friendly Solutions',
-    description:
-      'Smaller scopes and plain quotes, so a modest budget can still buy work that looks finished.',
-  },
-] as const;
-
-export interface PackageTier {
-  id: 'Premium' | 'Deluxe';
-  summary: string;
-  includes: string[];
-}
-
-export const packages: PackageTier[] = [
-  {
-    id: 'Premium',
-    summary: 'A first presence: the site, the video, social, and print.',
-    includes: [
-      'Website landing page',
-      'Full website with SEO',
-      'Video shorts, reels, and a longer commercial',
-      'Social media management',
-      'Flyers and posters',
-    ],
-  },
-  {
-    id: 'Deluxe',
-    summary: 'Premium, plus AI, payments, analytics, and a wider marketing scope.',
-    includes: [
-      'Everything in Premium',
-      'AI integration',
-      'Extended social media management',
-      'Stripe integration for payments',
-      'Advanced analytics',
-      'Custom marketing solutions',
-      'Local marketing solutions',
-    ],
-  },
-];
-
-export const comparison: { feature: string; premium: boolean; deluxe: boolean }[] = [
-  { feature: 'Website landing page', premium: true, deluxe: true },
-  { feature: 'Video shorts and reels', premium: true, deluxe: true },
-  { feature: 'Flyers and posters', premium: true, deluxe: true },
-  { feature: 'Social media management', premium: true, deluxe: true },
-  { feature: 'Full website with SEO', premium: true, deluxe: true },
-  { feature: 'Commercials and longer video', premium: true, deluxe: true },
-  { feature: 'AI integration', premium: false, deluxe: true },
-  { feature: 'Extended social media management', premium: false, deluxe: true },
-  { feature: 'Stripe integration for payments', premium: false, deluxe: true },
-  { feature: 'Advanced analytics', premium: false, deluxe: true },
-  { feature: 'Custom marketing solutions', premium: false, deluxe: true },
-  { feature: 'Local marketing solutions', premium: false, deluxe: true },
 ];
 
 export interface Plan {

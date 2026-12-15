@@ -2,11 +2,9 @@ import { lazy, Suspense } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import Header from './main/components/header/Header';
 import Footer from './main/components/footer/Footer';
-import ContactBand from './main/components/sections/Contact';
 import Home from './main/pages/home/Home';
 import About from './main/pages/about/About';
 import ContactPage from './main/pages/contact/Contact';
-import GetStarted from './main/pages/get-started/GetStarted';
 import Privacy from './main/pages/privacy/Privacy';
 import PokemonDealFinder from './main/pages/pokemon/PokemonDealFinder';
 import PokemonPrivacy from './main/pages/pokemon/PokemonPrivacy';
@@ -18,7 +16,7 @@ import ScrollToTop from './reusable-components/ScrollToTop';
 const RestaurantDemo = lazy(() => import('./demos/demo-restaurant/DemoShell'));
 const BarberDemo = lazy(() => import('./demos/demo-barber/DemoShell'));
 
-const MarketingSite = () => (
+const SiteShell = () => (
   <div className="site">
     <a className="skip-link" href="#main">Skip to content</a>
     <Header />
@@ -26,8 +24,8 @@ const MarketingSite = () => (
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
-        <Route path="/services" element={<Navigate to="/#services" replace />} />
-        <Route path="/getstarted" element={<GetStarted />} />
+        <Route path="/services" element={<Navigate to="/#products" replace />} />
+        <Route path="/getstarted" element={<Navigate to="/#products" replace />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/pokemon-deal-finder" element={<PokemonDealFinder />} />
@@ -47,7 +45,6 @@ const MarketingSite = () => (
         <Route path="*" element={<NotFound />} />
       </Routes>
     </main>
-    <ContactBand />
     <Footer />
   </div>
 );
@@ -59,7 +56,7 @@ const App = () => (
       <Routes>
         <Route path="/demo/restaurant/*" element={<RestaurantDemo />} />
         <Route path="/demo/barbershop/*" element={<BarberDemo />} />
-        <Route path="/*" element={<MarketingSite />} />
+        <Route path="/*" element={<SiteShell />} />
       </Routes>
     </Suspense>
   </BrowserRouter>

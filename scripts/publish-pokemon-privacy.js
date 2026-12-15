@@ -21,15 +21,6 @@ const PRIVACY_TITLE = 'Privacy policy | Pokémon Deal Finder';
 const PRODUCT_CANONICAL = 'https://lucrumweb.com/pokemon-deal-finder';
 const PRODUCT_TITLE = 'Pokémon Deal Finder | LucrumWeb';
 const PRODUCT_DESCRIPTION = 'Pokémon Deal Finder shows estimated value, profit after eBay fees and shipping, and a deal score on Pokémon TCG listings. Free, Basic, and Premium plans for Chrome and Firefox. New installs include a 7-day Premium trial.';
-const PHONE_DISPLAY = '+1 909-358-5018';
-const PHONE_TEL = '+19093585018';
-
-const SOCIALS = [
-  ['Facebook', 'https://www.facebook.com/profile.php?id=61558051480602'],
-  ['Instagram', 'https://www.instagram.com/lucrumweb/'],
-  ['Twitter', 'https://twitter.com/LucrumWeb'],
-];
-
 function escapeHtml(value) {
   return String(value)
     .replace(/&/g, '&amp;')
@@ -86,9 +77,6 @@ function navLink(href, label, active) {
 
 function siteMarkup(main) {
   const year = new Date().getFullYear();
-  const socials = SOCIALS.map((pair) => {
-    return '<a href="' + escapeHtml(pair[1]) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(pair[0]) + '</a>';
-  }).join('');
 
   return [
     '<div class="site">',
@@ -101,9 +89,7 @@ function siteMarkup(main) {
     '</a>',
     '<nav class="nav-desktop" aria-label="Primary">',
     navLink('/', 'Home', false),
-    navLink('/#services', 'Services', false),
     navLink('/#products', 'Products', true),
-    navLink('/getstarted', 'Packages', false),
     navLink('/about', 'About', false),
     '<a class="btn btn-deep header-cta" href="/contact">Contact</a>',
     '</nav>',
@@ -114,9 +100,7 @@ function siteMarkup(main) {
     '</div>',
     '<nav id="site-menu" class="nav-mobile" aria-label="Mobile" hidden>',
     '<a href="/">Home</a>',
-    '<a href="/#services">Services</a>',
     '<a href="/#products">Products</a>',
-    '<a href="/getstarted">Packages</a>',
     '<a href="/about">About</a>',
     '<a href="/contact">Contact</a>',
     '</nav>',
@@ -124,41 +108,18 @@ function siteMarkup(main) {
     '<main id="main" tabindex="-1">',
     main,
     '</main>',
-    '<section class="section band contact-band" id="contact" aria-labelledby="contact-heading">',
-    '<div class="wrap">',
-    '<div>',
-    '<p class="eyebrow">Contact</p>',
-    '<h2 id="contact-heading">Tell us what you want to build.</h2>',
-    '<p class="lede">A site, a campaign, or a question about an extension. The studio reads ' + EMAIL + '.</p>',
-    '<p class="contact-person">',
-    '<a href="mailto:' + EMAIL + '">' + EMAIL + '</a><br />',
-    '<a href="tel:' + PHONE_TEL + '">' + PHONE_DISPLAY + '</a>',
-    '</p>',
-    '<div class="contact-actions">',
-    '<a class="btn btn-light" href="mailto:' + EMAIL + '?subject=LucrumWeb%20project%20inquiry">Email the studio</a>',
-    '<a class="btn btn-ghost" href="/contact">Write a message</a>',
-    '</div>',
-    '</div>',
-    '<div>',
-    '<p class="eyebrow">Elsewhere</p>',
-    '<div class="social-row">' + socials + '</div>',
-    '</div>',
-    '</div>',
-    '</section>',
     '<footer class="site-footer">',
     '<div class="wrap footer-inner">',
     '<p>© ' + year + ' LucrumWeb</p>',
     '<nav class="footer-links" aria-label="Footer">',
     '<a href="/">Home</a>',
-    '<a href="/#services">Services</a>',
     '<a href="/#products">Products</a>',
-    '<a href="/getstarted">Packages</a>',
     '<a href="/about">About</a>',
     '<a href="/contact">Contact</a>',
     '<a href="/privacy">Privacy</a>',
     '<a href="/pokemon-deal-finder/privacy">Deal Finder privacy</a>',
     '</nav>',
-    '<a href="mailto:' + EMAIL + '">' + EMAIL + '</a>',
+    '<p class="footer-support">Support <a href="mailto:' + EMAIL + '">' + EMAIL + '</a></p>',
     '</div>',
     '</footer>',
     '</div>',
@@ -213,10 +174,9 @@ function readDcStoreUrl() {
 }
 
 function storeButtons(urls) {
-  function button(href, name) {
-    return '<a class="store-btn" href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer"><strong>' + escapeHtml(name) + '</strong><small>Open listing</small></a>';
-  }
-  return '<div class="store-row">' + button(urls.chrome, 'Chrome Web Store') + button(urls.firefox, 'Firefox Add-ons') + '</div>';
+  const chrome = '<a class="store-btn is-primary" href="' + escapeHtml(urls.chrome) + '" target="_blank" rel="noopener noreferrer"><strong>Add to Chrome — Free</strong><small>Chrome Web Store · Open listing</small></a>';
+  const firefox = '<a class="store-btn is-secondary" href="' + escapeHtml(urls.firefox) + '" target="_blank" rel="noopener noreferrer"><strong>Add to Firefox — Free</strong><small>Firefox Add-ons · Open listing</small></a>';
+  return '<div class="store-row">' + chrome + firefox + '</div>';
 }
 
 function productMarkup(urls) {
@@ -238,9 +198,17 @@ function productMarkup(urls) {
     '<li>Free is 5 card checks a day. Basic is $6.99 a month. Premium is $12.99 a month and adds deal alerts.</li>',
     '</ul>',
     '<p>Alert email is sent from <a href="mailto:alerts@lucrumweb.com">alerts@lucrumweb.com</a> only if you opt in. <a href="/pokemon-deal-finder/privacy">Read the privacy policy</a>.</p>',
+    '</div>',
+    '</div>',
+    '<section class="install-band" aria-labelledby="install-heading">',
+    '<div class="wrap install-cta">',
+    '<p class="eyebrow">Install</p>',
+    '<h2 id="install-heading">Add Pokémon Deal Finder to Chrome.</h2>',
+    '<p class="install-lede">Free to install. A new install includes 7 days of Premium.</p>',
     storeButtons(urls),
+    '<p class="install-support">Support <a href="mailto:' + EMAIL + '">' + EMAIL + '</a></p>',
     '</div>',
-    '</div>',
+    '</section>',
   ].join('');
 }
 
@@ -317,6 +285,10 @@ function main() {
     '<meta property="og:url" content="' + PRODUCT_CANONICAL + '"',
     urls.chrome,
     urls.firefox,
+    'Add to Chrome — Free',
+    'Chrome Web Store · Open listing',
+    'Add to Firefox — Free',
+    'Firefox Add-ons · Open listing',
     'target="_blank"',
     'rel="noopener noreferrer"',
     'Chrome Web Store',
@@ -330,6 +302,18 @@ function main() {
       throw new Error('Product HTML is missing: ' + phrase);
     }
   });
+  if (productHtml.indexOf('Pending review') !== -1) {
+    throw new Error('Product HTML still shows the Firefox listing as pending review');
+  }
+  if (
+    productHtml.indexOf('Tell us what you want to build') !== -1
+    || productHtml.indexOf('/#services') !== -1
+    || productHtml.indexOf('/getstarted') !== -1
+    || productHtml.indexOf('>Services<') !== -1
+    || productHtml.indexOf('>Packages<') !== -1
+  ) {
+    throw new Error('Product HTML still includes agency navigation or the agency pitch');
+  }
 
   writePages(productHtml, [
     path.join(buildDir, 'pokemon-deal-finder.html'),
