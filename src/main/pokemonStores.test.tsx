@@ -60,10 +60,9 @@ test('homepage product card links Chrome and the live Firefox listing', () => {
   expectStoreLink(chrome as HTMLElement, CHROME);
   expect(chrome?.className).toContain('store-chip');
 
-  const firefox = screen.getByRole('link', { name: /Add to Firefox — Free/i });
+  const firefox = screen.getByRole('link', { name: 'Firefox Add-ons' });
   expectStoreLink(firefox, FIREFOX);
-  expect(firefox.textContent).toContain('Firefox Add-ons · Open listing');
-  expect(firefox.className).toContain('is-secondary');
+  expect(firefox.className).toBe(chrome?.className);
   expect(screen.queryByText(/Pending review/i)).toBeNull();
   expect(screen.getByRole('link', { name: /Pokémon Deal Finder/i }).getAttribute('href')).toBe('/pokemon-deal-finder');
 });
