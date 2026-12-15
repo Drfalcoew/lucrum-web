@@ -31,7 +31,6 @@ export const STORE_URLS = {
 export interface CatalogStoreLink {
   href?: string;
   name: string;
-  /** Second line on a store button. Present on the Firefox sibling of the Chrome chip. */
   detail?: string;
 }
 
@@ -58,11 +57,7 @@ export const catalog: CatalogCard[] = [
     privacyHref: '/pokemon-deal-finder/privacy',
     stores: [
       { href: STORE_URLS.pokemonDealFinder.chrome, name: 'Chrome Web Store' },
-      {
-        href: STORE_URLS.pokemonDealFinder.firefox,
-        name: 'Add to Firefox — Free',
-        detail: 'Firefox Add-ons · Open listing',
-      },
+      { href: STORE_URLS.pokemonDealFinder.firefox, name: 'Firefox Add-ons' },
     ],
   },
   {
