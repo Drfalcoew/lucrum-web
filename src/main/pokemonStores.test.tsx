@@ -6,7 +6,6 @@ import PokemonDealFinder from './pages/pokemon/PokemonDealFinder';
 
 const CHROME = 'https://chromewebstore.google.com/detail/efpgagbihlklfjdapcnomcnnmgcdjjbd';
 const FIREFOX = 'https://addons.mozilla.org/en-US/firefox/addon/pokemon-deal-finder-ebay/';
-const PENDING = 'Firefox Add-ons · Pending review';
 
 function expectStoreLink(link: HTMLElement, href: string) {
   expect(link.getAttribute('href')).toBe(href);
@@ -14,13 +13,13 @@ function expectStoreLink(link: HTMLElement, href: string) {
   expect(link.getAttribute('rel')).toBe('noopener noreferrer');
 }
 
-test('Pokémon Deal Finder store config keeps the Chrome listing and the unlinked Firefox URL', () => {
+test('Pokémon Deal Finder store config points at the live listings', () => {
   expect(STORE_URLS.pokemonDealFinder.chrome).toBe(CHROME);
   expect(STORE_URLS.pokemonDealFinder.firefox).toBe(FIREFOX);
 });
 
-test('landing page links Chrome only and shows a non-link Firefox pending badge', () => {
-  const { container } = render(
+test('landing page links Chrome as the primary install and Firefox as its sibling', () => {
+  render(
     <MemoryRouter>
       <PokemonDealFinder />
     </MemoryRouter>,
@@ -31,17 +30,25 @@ test('landing page links Chrome only and shows a non-link Firefox pending badge'
   chromeLinks.forEach((link) => {
     expectStoreLink(link, CHROME);
     expect(link.textContent).toContain('Chrome Web Store · Open listing');
+    expect(link.className).toContain('is-primary');
   });
-  expect(screen.getAllByText(PENDING)).toHaveLength(2);
-  expect(screen.queryByRole('link', { name: /Firefox/i })).toBeNull();
-  expect(container.innerHTML).not.toContain('addons.mozilla.org');
-  expect(container.innerHTML).not.toContain(FIREFOX);
+
+  const firefoxLinks = screen.getAllByRole('link', { name: /Add to Firefox — Free/i });
+  expect(firefoxLinks).toHaveLength(2);
+  firefoxLinks.forEach((link) => {
+    expectStoreLink(link, FIREFOX);
+    expect(link.textContent).toContain('Firefox Add-ons · Open listing');
+    expect(link.className).toContain('is-secondary');
+    expect(link.className).not.toContain('is-primary');
+  });
+
+  expect(screen.queryByText(/Pending review/i)).toBeNull();
   expect(screen.getByRole('link', { name: 'drew@lucrumweb.com' }).getAttribute('href')).toBe('mailto:drew@lucrumweb.com');
   expect(screen.getByRole('heading', { name: 'Add Pokémon Deal Finder to Chrome.' })).toBeTruthy();
 });
 
-test('homepage product card links Chrome and does not link Firefox Add-ons', () => {
-  const { container } = render(
+test('homepage product card links Chrome and the live Firefox listing', () => {
+  render(
     <MemoryRouter>
       <Products />
     </MemoryRouter>,
@@ -51,8 +58,12 @@ test('homepage product card links Chrome and does not link Firefox Add-ons', () 
     .find((link) => link.getAttribute('href') === CHROME);
   expect(chrome).toBeTruthy();
   expectStoreLink(chrome as HTMLElement, CHROME);
-  expect(screen.getByText(PENDING).tagName).toBe('SPAN');
-  expect(screen.queryByRole('link', { name: /Firefox/i })).toBeNull();
-  expect(container.innerHTML).not.toContain('addons.mozilla.org');
+  expect(chrome?.className).toContain('store-chip');
+
+  const firefox = screen.getByRole('link', { name: /Add to Firefox — Free/i });
+  expectStoreLink(firefox, FIREFOX);
+  expect(firefox.textContent).toContain('Firefox Add-ons · Open listing');
+  expect(firefox.className).toContain('is-secondary');
+  expect(screen.queryByText(/Pending review/i)).toBeNull();
   expect(screen.getByRole('link', { name: /Pokémon Deal Finder/i }).getAttribute('href')).toBe('/pokemon-deal-finder');
 });

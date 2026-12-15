@@ -2,8 +2,7 @@
  * Editable site copy and product config.
  *
  * Store buttons read STORE_URLS. An empty string stays on "Coming soon".
- * Pokémon Deal Finder's Firefox URL is kept for when Mozilla approves v1.3.8.
- * Do not render that href while the listing 404s.
+ * Pokémon Deal Finder's Firefox listing is public (v1.3.8).
  */
 export const SITE = {
   name: 'LucrumWeb',
@@ -32,8 +31,8 @@ export const STORE_URLS = {
 export interface CatalogStoreLink {
   href?: string;
   name: string;
-  /** Non-link label. Set when a store listing must not be clickable. */
-  pendingLabel?: string;
+  /** Second line on a store button. Present on the Firefox sibling of the Chrome chip. */
+  detail?: string;
 }
 
 export interface CatalogCard {
@@ -55,11 +54,15 @@ export const catalog: CatalogCard[] = [
       'On eBay Pokémon TCG listings, see estimated value, profit after fees and shipping, and a deal score.',
     status: 'ready',
     href: '/pokemon-deal-finder',
-    kicker: 'Chrome',
+    kicker: 'Chrome and Firefox',
     privacyHref: '/pokemon-deal-finder/privacy',
     stores: [
       { href: STORE_URLS.pokemonDealFinder.chrome, name: 'Chrome Web Store' },
-      { name: 'Firefox Add-ons', pendingLabel: 'Firefox Add-ons · Pending review' },
+      {
+        href: STORE_URLS.pokemonDealFinder.firefox,
+        name: 'Add to Firefox — Free',
+        detail: 'Firefox Add-ons · Open listing',
+      },
     ],
   },
   {
@@ -136,7 +139,7 @@ export const pokemonFaqs = [
   },
   {
     q: 'Which browsers are supported?',
-    a: 'Chrome is available now. The button on this page opens the Chrome Web Store listing. Firefox Add-ons is pending review, so that listing is not linked yet.',
+    a: 'Chrome and Firefox. The buttons on this page open the Chrome Web Store and Firefox Add-ons listings.',
   },
   {
     q: 'What does each plan include?',
@@ -148,7 +151,7 @@ export const pokemonFaqs = [
   },
   {
     q: 'How do I cancel?',
-    a: 'Email drew@lucrumweb.com from the address on the plan and ask to cancel. Alert emails stop once alerts are off or the Premium plan ends. You can also cancel a store subscription from the Chrome Web Store subscription page.',
+    a: 'Email drew@lucrumweb.com from the address on the plan and ask to cancel. Alert emails stop once alerts are off or the Premium plan ends. You can also cancel a store subscription from the Chrome Web Store or Firefox Add-ons subscription page.',
   },
 ] as const;
 

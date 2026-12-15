@@ -47,12 +47,23 @@ function ProductVisual({ item }: { item: CatalogCard }) {
 function StoreList({ stores }: { stores: readonly CatalogStoreLink[] }) {
   return (
     <div className="product-stores">
-      {stores.map((store) => (
-        store.pendingLabel || !store.href ? (
-          <span key={store.pendingLabel || store.name} className="store-pending">
-            {store.pendingLabel || `${store.name} · Pending review`}
-          </span>
-        ) : (
+      {stores.map((store) => {
+        if (!store.href) return null;
+        if (store.detail) {
+          return (
+            <a
+              key={store.href}
+              className="store-btn is-secondary"
+              href={store.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <strong>{store.name}</strong>
+              <small>{store.detail}</small>
+            </a>
+          );
+        }
+        return (
           <a
             key={store.href}
             className="store-chip"
@@ -62,8 +73,8 @@ function StoreList({ stores }: { stores: readonly CatalogStoreLink[] }) {
           >
             {store.name}
           </a>
-        )
-      ))}
+        );
+      })}
     </div>
   );
 }

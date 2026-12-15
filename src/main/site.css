@@ -954,32 +954,40 @@ body {
   border-color: rgba(255, 255, 255, 0.55);
 }
 .store-btn.is-primary {
-  flex: 1 1 16rem;
+  flex: 1.15 1 16rem;
   min-width: min(100%, 240px);
   padding: 0.9rem 1.15rem;
 }
 .store-btn.is-primary strong { font-size: 1.05rem; }
-.store-pending {
-  display: inline-flex;
-  align-items: center;
-  flex: 0 1 auto;
-  min-height: 44px;
-  padding: 0.45rem 0.85rem;
-  border-radius: 999px;
-  border: 1px solid rgba(190, 226, 242, 0.45);
+.store-btn.is-secondary {
+  flex: 1 1 15rem;
+  min-width: min(100%, 220px);
   background: transparent;
-  color: #d5e8f2;
-  font-size: 0.92rem;
-  font-weight: 600;
-  line-height: 1.25;
-  cursor: default;
 }
-.product-stores .store-pending {
-  align-self: center;
-  min-height: 0;
+.hero-panel a.store-btn.is-secondary,
+.hero-panel a.store-btn.is-secondary:hover,
+.hero-panel a.store-btn.is-secondary:focus-visible {
+  background: transparent;
+  color: #f4fbff;
+  border-color: rgba(255, 255, 255, 0.55);
+}
+.hero-panel a.store-btn.is-secondary strong { color: #f4fbff; }
+.hero-panel a.store-btn.is-secondary small,
+.hero-panel a.store-btn.is-secondary:hover small { color: #d5e8f2; }
+.product-stores a.store-btn.is-secondary {
+  align-self: flex-start;
   margin: 0;
-  padding: 0.35rem 0.7rem;
-  font-size: 0.8rem;
+  background: transparent;
+  color: #f4fbff;
+  border-color: rgba(190, 226, 242, 0.55);
+}
+.product-stores a.store-btn.is-secondary strong { color: #f4fbff; }
+.product-stores a.store-btn.is-secondary small { color: #d5e8f2; }
+.product-stores a.store-btn.is-secondary:hover,
+.product-stores a.store-btn.is-secondary:focus-visible {
+  background: rgba(244, 251, 255, 0.08);
+  color: #ffffff;
+  border-color: #f4fbff;
 }
 .install-band {
   position: relative;
@@ -1032,6 +1040,17 @@ body {
 .install-band a.store-btn small,
 .install-band a.store-btn:hover small,
 .install-band a.store-btn:focus-visible small { color: #3c5562; }
+.install-band a.store-btn.is-secondary,
+.install-band a.store-btn.is-secondary:hover,
+.install-band a.store-btn.is-secondary:focus-visible {
+  background: transparent;
+  color: #f4fbff;
+  border-color: rgba(255, 255, 255, 0.55);
+}
+.install-band a.store-btn.is-secondary strong { color: #f4fbff; }
+.install-band a.store-btn.is-secondary small,
+.install-band a.store-btn.is-secondary:hover small,
+.install-band a.store-btn.is-secondary:focus-visible small { color: #d5e8f2; }
 .fine { font-size: 0.92rem; color: var(--ink-soft); }
 
 .profile-card {

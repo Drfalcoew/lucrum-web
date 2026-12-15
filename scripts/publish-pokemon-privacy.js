@@ -20,7 +20,7 @@ const PRIVACY_CANONICAL = 'https://lucrumweb.com/pokemon-deal-finder/privacy';
 const PRIVACY_TITLE = 'Privacy policy | Pokémon Deal Finder';
 const PRODUCT_CANONICAL = 'https://lucrumweb.com/pokemon-deal-finder';
 const PRODUCT_TITLE = 'Pokémon Deal Finder | LucrumWeb';
-const PRODUCT_DESCRIPTION = 'Pokémon Deal Finder shows estimated value, profit after eBay fees and shipping, and a deal score on Pokémon TCG listings. Free, Basic, and Premium plans. Chrome is available now. New installs include a 7-day Premium trial.';
+const PRODUCT_DESCRIPTION = 'Pokémon Deal Finder shows estimated value, profit after eBay fees and shipping, and a deal score on Pokémon TCG listings. Free, Basic, and Premium plans for Chrome and Firefox. New installs include a 7-day Premium trial.';
 function escapeHtml(value) {
   return String(value)
     .replace(/&/g, '&amp;')
@@ -175,7 +175,7 @@ function readDcStoreUrl() {
 
 function storeButtons(urls) {
   const chrome = '<a class="store-btn is-primary" href="' + escapeHtml(urls.chrome) + '" target="_blank" rel="noopener noreferrer"><strong>Add to Chrome — Free</strong><small>Chrome Web Store · Open listing</small></a>';
-  const firefox = '<span class="store-pending">Firefox Add-ons · Pending review</span>';
+  const firefox = '<a class="store-btn is-secondary" href="' + escapeHtml(urls.firefox) + '" target="_blank" rel="noopener noreferrer"><strong>Add to Firefox — Free</strong><small>Firefox Add-ons · Open listing</small></a>';
   return '<div class="store-row">' + chrome + firefox + '</div>';
 }
 
@@ -187,7 +187,7 @@ function productMarkup(urls) {
     '<h1 id="product-title">Pokémon Deal Finder</h1>',
     '<p class="policy-sub">On eBay Pokémon TCG listings, see the estimated market value, the profit after fees and shipping, and a deal score before you decide.</p>',
     storeButtons(urls),
-    '<p class="policy-line">Chrome is available now. The Firefox Add-ons listing is pending review. A new install includes 7 days of Premium.</p>',
+    '<p class="policy-line">Available on the Chrome Web Store and Firefox Add-ons. A new install includes 7 days of Premium.</p>',
     '</div>',
     '</div>',
     '<div class="page">',
@@ -284,9 +284,11 @@ function main() {
     '<link rel="canonical" href="' + PRODUCT_CANONICAL + '"',
     '<meta property="og:url" content="' + PRODUCT_CANONICAL + '"',
     urls.chrome,
+    urls.firefox,
     'Add to Chrome — Free',
     'Chrome Web Store · Open listing',
-    'Firefox Add-ons · Pending review',
+    'Add to Firefox — Free',
+    'Firefox Add-ons · Open listing',
     'target="_blank"',
     'rel="noopener noreferrer"',
     'Chrome Web Store',
@@ -300,8 +302,8 @@ function main() {
       throw new Error('Product HTML is missing: ' + phrase);
     }
   });
-  if (productHtml.indexOf(urls.firefox) !== -1 || productHtml.indexOf('addons.mozilla.org') !== -1) {
-    throw new Error('Product HTML still links the Firefox Add-ons listing');
+  if (productHtml.indexOf('Pending review') !== -1) {
+    throw new Error('Product HTML still shows the Firefox listing as pending review');
   }
   if (
     productHtml.indexOf('Tell us what you want to build') !== -1

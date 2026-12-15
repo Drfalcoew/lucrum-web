@@ -4,9 +4,10 @@ import { usePageMeta } from '../../usePageMeta';
 import { useEffect } from 'react';
 import StudioBall from '../../components/StudioBall';
 
-const description = 'Pokémon Deal Finder shows estimated value, profit after eBay fees and shipping, and a deal score on Pokémon TCG listings. Free, Basic, and Premium plans. Chrome is available now. New installs include a 7-day Premium trial.';
+const description = 'Pokémon Deal Finder shows estimated value, profit after eBay fees and shipping, and a deal score on Pokémon TCG listings. Free, Basic, and Premium plans for Chrome and Firefox. New installs include a 7-day Premium trial.';
 
 const CHROME = STORE_URLS.pokemonDealFinder.chrome;
+const FIREFOX = STORE_URLS.pokemonDealFinder.firefox;
 
 function ChromeInstall() {
   return (
@@ -17,8 +18,13 @@ function ChromeInstall() {
   );
 }
 
-function FirefoxPending() {
-  return <span className="store-pending">Firefox Add-ons · Pending review</span>;
+function FirefoxInstall() {
+  return (
+    <a className="store-btn is-secondary" href={FIREFOX} target="_blank" rel="noopener noreferrer">
+      <strong>Add to Firefox — Free</strong>
+      <small>Firefox Add-ons · Open listing</small>
+    </a>
+  );
 }
 
 const jsonLd = {
@@ -26,7 +32,7 @@ const jsonLd = {
   '@type': 'SoftwareApplication',
   name: 'Pokémon Deal Finder',
   applicationCategory: 'BrowserApplication',
-  operatingSystem: 'Chrome',
+  operatingSystem: 'Chrome, Firefox',
   url: `${SITE.url}/pokemon-deal-finder`,
   description,
   offers: pokemonPlans.map((plan) => ({
@@ -74,9 +80,9 @@ const PokemonDealFinder = () => {
               </p>
               <div className="store-row">
                 <ChromeInstall />
-                <FirefoxPending />
+                <FirefoxInstall />
               </div>
-              <p className="fine">Chrome is available now. The Firefox Add-ons listing is pending review.</p>
+              <p className="fine">Available on the Chrome Web Store and Firefox Add-ons.</p>
             </div>
             <figure className="glass-frame product-shot product-hero-shot">
               <img
@@ -192,7 +198,7 @@ const PokemonDealFinder = () => {
           <p className="install-lede">Free to install. A new install includes 7 days of Premium.</p>
           <div className="store-row">
             <ChromeInstall />
-            <FirefoxPending />
+            <FirefoxInstall />
           </div>
           <p className="install-support">
             Support <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
